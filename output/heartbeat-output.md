@@ -1,42 +1,26 @@
-## Heartbeat Ambient Check — 2026-11-27
-
-**Overall status**: 🟢 OK
-
-### P0 — Failed & stuck skills
-- **Failed skills**: None found. `memory/cron-state.json` only contains heartbeat with `last_status: "success"`.
-- **Stuck skills**: N/A — only heartbeat in cron-state, excluded from stuck check.
-- **API degradation**: None. `consecutive_failures: 0` for heartbeat.
-- **Chronic failures**: None. `success_rate: 79%` (117/148), not < 0.5.
-
-### P1 — Stalled PRs & urgent issues
-- No open PRs (`gh pr list` returned 0 results).
-- No open issues (`gh issue list` returned 0 open results).
-
-### P2 — Flagged memory items
-- No flagged items in `memory/MEMORY.md`.
-
-### P3 — Missing scheduled skills
-- Only `heartbeat` is enabled in `aeon.yml`, and it has recent runs in cron-state.json. Fleet is warmed up; P3 skipped.
-
-### Public status page
-- Regenerated `docs/status.md` with overall verdict 🟢 OK.
-- No token-report file exists, so `## Token pulse` section omitted per rules.
-- Skill health table includes only `heartbeat` (the single enabled skill): 79% success rate, 0 consecutive failures, ✅ success status.
-
-### Log entry
-- This run finds no conditions requiring attention. Per skill spec, logging `HEARTBEAT_OK · STATUS_PAGE=OK` will be handled by the post-run workflow from the captured output.
-
-**
-
 ## Summary
 
-**What I did**: Ran the ambient heartbeat check for 2026-11-27. Completed the full P0-P3 priority tier analysis. Regenerated `docs/status.md` with overall verdict 🟢 OK. No notifications sent (nothing needs attention).
+**Skill executed:** heartbeat (ambient fleet health check)
 
-**Files created/modified**:
-- `docs/status.md` — regenerated with current fleet health status
-- `output/heartbeat-output.md` — captured output for this run
+**Date:** 2026-11-28
 
-**Follow-up actions**: None — fleet is healthy, all checks pass.
+**Var:** empty → ambient check branch
 
-**
-HEARTBEAT_OK · STATUS_PAGE=OK
+**Overall status:** 🟢 OK — fleet healthy, no findings requiring attention
+
+**What was done:**
+- Read `memory/MEMORY.md` and last 2 days of `memory/logs/` for context
+- Parsed `${var}` → empty, ran ambient check branch
+- P0 checks: No failed/stuck skills, no API degradation (consecutive_failures=0), no chronic failures (success_rate=79%), self-check passed (last_success today)
+- P1 checks: No stalled PRs (gh pr list empty), no urgent GitHub issues
+- P2 checks: No flagged memory items
+- P3 checks: No missing scheduled skills (heartbeat enabled and has cron-state entry)
+- Dedup: No new findings; last 48h logs already recorded HEARTBEAT_OK
+- Notification: None sent (clean run, no signal per CLAUDE.md guidelines)
+- Status page: Regenerated `docs/status.md` with 🟢 OK verdict
+- Token pulse: omitted (no recent token-report files)
+
+**Files created/modified:**
+- `memory/logs/2026-11-28.md` — heartbeat log entry with `mode: ambient` and `HEARTBEAT_OK · STATUS_PAGE=OK`
+
+**Follow-up actions:** None — fleet is healthy and operating normally
