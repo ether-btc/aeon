@@ -1,20 +1,21 @@
 ## Summary
 
-**Heartbeat ambient check completed** for 2026-11-15.
+**Heartbeat ambient check completed on 2026-11-29.**
 
-**Checks performed:**
-- **P0 (Failed & stuck skills):** heartbeat success (89/120 runs, 0 consecutive failures). No other enabled skills.
-- **P1 (Stalled PRs & urgent issues):** No open PRs; one open issue without "urgent" label.
-- **P2 (Flagged memory items):** No flagged items in memory/MEMORY.md.
-- **P3 (Missing scheduled skills):** heartbeat has cron-state entry, not missing.
-- **Overall status:** 🟢 OK
+### What was done
+1. **Read** `memory/MEMORY.md`, `memory/cron-state.json`, and the last 2 days of `memory/logs/`
+2. **P0 Checks:** No failed/stuck skills, no API degradation, no chronic failures
+3. **P1 Checks:** No stalled PRs (>24h), no urgent GitHub issues
+4. **P2 Checks:** No flagged memory items
+5. **P3 Checks:** Only `heartbeat` skill is enabled; has cron-state entry, no missing-skill flags
+6. **Self-check:** Heartbeat has 122+ successes, last_success today — no reliability concern
+7. **Regenerated** `docs/status.md` with 🟢 OK verdict and updated timestamp (2026-11-29 16:20 UTC)
+8. **Wrote** log entry to `memory/logs/2026-11-29.md` under `### heartbeat` with `mode: ambient` discriminator
+9. **No notification sent** — fleet is healthy, no findings to report
 
-**Status page:** `docs/status.md` regenerated with 🟢 OK verdict.
+### Files Modified
+- `memory/logs/2026-11-29.md` — appended `### heartbeat` entry with `mode: ambient` and `HEARTBEAT_OK · STATUS_PAGE=OK`
+- `docs/status.md` — updated overall status to 🟢 OK, refreshed `Updated` timestamp to 2026-11-29 16:20 UTC
 
-**Log entry:** appended to `memory/logs/2026-11-15.md` under `### heartbeat (mode: ambient)`.
-
-**No notification sent** — fleet is healthy, no findings to report.
-
-**Files modified:**
-- `docs/status.md` — regenerated with current fleet health
-- `memory/logs/2026-11-15.md` — heartbeat log entry added
+### Follow-Up Actions
+- None. Fleet is healthy. Next scheduled heartbeat run at 2026-11-30 08:00 UTC.
