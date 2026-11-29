@@ -3,11 +3,10 @@ layout: default
 title: "Status"
 permalink: /status/
 ---
-
 # Agent Status
 
 **Overall:** 🟢 OK
-**Updated:** 2026-11-28 10:54 UTC
+**Updated:** 2026-11-29 10:00 UTC
 **Open issues:** 0
 **Next scheduled run:** heartbeat at 14:00 UTC
 
@@ -21,7 +20,7 @@ _Source: no recent token data · verdict: SLIDING_ (illustrative — symbol/figu
 
 | Skill | Last run | Status | Success rate | Consecutive failures |
 |-------|----------|--------|-------------:|---------------------:|
-| heartbeat | 2026-11-27 11:26 UTC | ✅ success | 79% | 0 |
+| heartbeat | 2026-11-28 18:40 UTC | ✅ success | 79% | 0 |
 
 ## Open issues
 
