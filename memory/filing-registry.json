@@ -1934,13 +1934,14 @@
       "title": "fix(desktop): Windows SSH buffered transport, UTF-8 decoding, and owner paging",
       "state": "open",
       "status": "pending_review",
-      "next_action": "Await upstream review",
+      "next_action": "Await upstream review; watched PR (not authored by me) - head bump only.",
       "evidence_tier": "tier_2",
       "filed_at": "2026-10-08T06:37:55Z",
-      "last_action": "2026-10-08T06:38:16Z",
+      "last_action": "2026-11-30T03:22:33Z",
       "url": "https://github.com/NousResearch/hermes-agent/pull/100593",
       "actions_taken": [
-        "Filed: fix(desktop): Windows SSH buffered transport, UTF-8 decoding, and owner paging"
+        "Filed: fix(desktop): Windows SSH buffered transport, UTF-8 decoding, and owner paging",
+        "Monitor 2026-11-30 tick: head 5fe58ba -> 7df8d04, a merge of current main into the branch by author mauricio0209 on 2026-11-25. No review or state change."
       ],
       "notes": "THIRD-PARTY PR (not ours) - contributed a cross-reference comment 6054018615: a second, independent Windows-SSH command-corruption source (the MSYS2-linked Git usr\\bin\\ssh.exe selected by resolveSshBinary) plus test guidance (assert which client binary ran; pin it in the harness). Our related report: #134949. Queued behind our own 3 open PRs on this repo.",
       "labels": [],
@@ -3011,14 +3012,15 @@
       "title": "fix: resolve merge conflicts for PR #75194 orphaned FK self-heal",
       "state": "closed",
       "status": "closed",
-      "next_action": "Await upstream review",
+      "next_action": "No action - closed unmerged by owner 2026-11-28 (stale/conflicting); work preserved on branch",
       "evidence_tier": "backfill 2026-11-08: open-author PR recorded from live gh search prs (state=open; url and createdAt from live)",
       "filed_at": "2026-10-28T13:41:23Z",
-      "last_action": "2026-11-28T11:12:55Z",
+      "last_action": "2026-11-30T03:21:44Z",
       "url": "https://github.com/ether-btc/hermes-agent/pull/9",
       "actions_taken": [
         "Filed: fix: resolve merge conflicts for PR #75194 orphaned FK self-heal",
-        "Closed stale conflicting PR; work preserved on branch"
+        "Closed stale conflicting PR; work preserved on branch",
+        "Monitor 2026-11-30 tick: PR confirmed CLOSED (gh-verified, closedAt 2026-11-28); closes as stale/conflicting, work preserved on branch"
       ],
       "notes": "",
       "labels": [],
@@ -3032,15 +3034,16 @@
       "title": "fix: per-lane fill verification, cash-basis P&L, and close sizing from held base",
       "state": "closed",
       "status": "closed",
-      "next_action": "Await upstream review",
+      "next_action": "No action - closed unmerged by owner 2026-11-28 (stale/conflicting); work preserved on branch",
       "evidence_tier": "backfill 2026-11-08: open-author PR recorded from live gh search prs (state=open; url and createdAt from live)",
       "filed_at": "2026-10-21T14:59:27Z",
-      "last_action": "2026-11-28T11:13:16Z",
+      "last_action": "2026-11-30T03:21:46Z",
       "url": "https://github.com/ether-btc/prompro/pull/136",
       "actions_taken": [
         "Filed: fix: per-lane fill verification, cash-basis P&L, and close sizing from held base",
         "Marked stale: repo retired 2026-11-02",
-        "Closed stale conflicting draft PR; work preserved on branch"
+        "Closed stale conflicting draft PR; work preserved on branch",
+        "Monitor 2026-11-30 tick: PR confirmed CLOSED (gh-verified, closedAt 2026-11-28); closes as stale/conflicting, work preserved on branch"
       ],
       "notes": "Repo retired 2026-11-02: abandoned online-only (102/102 branches + 3/3 tags on origin, wiki log.md:23). Reopening reopens a retired project.",
       "labels": [],
@@ -3054,15 +3057,16 @@
       "title": "Adopted-row peak-track exit: paper replay tool (PAPER-ONLY)",
       "state": "closed",
       "status": "closed",
-      "next_action": "Await upstream review",
+      "next_action": "No action - closed unmerged by owner 2026-11-28 (stale/conflicting); work preserved on branch",
       "evidence_tier": "backfill 2026-11-08: open-author PR recorded from live gh search prs (state=open; url and createdAt from live)",
       "filed_at": "2026-10-11T19:53:18Z",
-      "last_action": "2026-11-28T11:13:11Z",
+      "last_action": "2026-11-30T03:21:46Z",
       "url": "https://github.com/ether-btc/prompro/pull/102",
       "actions_taken": [
         "Filed: Adopted-row peak-track exit: paper replay tool (PAPER-ONLY)",
         "Marked stale: repo retired 2026-11-02",
-        "Closed stale conflicting PR; work preserved on branch"
+        "Closed stale conflicting PR; work preserved on branch",
+        "Monitor 2026-11-30 tick: PR confirmed CLOSED (gh-verified, closedAt 2026-11-28); closes as stale/conflicting, work preserved on branch"
       ],
       "notes": "Repo retired 2026-11-02: abandoned online-only (102/102 branches + 3/3 tags on origin, wiki log.md:23). Reopening reopens a retired project.",
       "labels": [],
@@ -3076,15 +3080,16 @@
       "title": "B6: Signal-decay exit (paper trial arm, env-gated, default-inert)",
       "state": "closed",
       "status": "closed",
-      "next_action": "Await upstream review",
+      "next_action": "No action - closed unmerged by owner 2026-11-28 (stale/conflicting); work preserved on branch",
       "evidence_tier": "backfill 2026-11-08: open-author PR recorded from live gh search prs (state=open; url and createdAt from live)",
       "filed_at": "2026-10-11T19:52:37Z",
-      "last_action": "2026-11-28T11:13:05Z",
+      "last_action": "2026-11-30T03:21:45Z",
       "url": "https://github.com/ether-btc/prompro/pull/101",
       "actions_taken": [
         "Filed: B6: Signal-decay exit (paper trial arm, env-gated, default-inert)",
         "Marked stale: repo retired 2026-11-02",
-        "Closed stale conflicting PR; work preserved on branch"
+        "Closed stale conflicting PR; work preserved on branch",
+        "Monitor 2026-11-30 tick: PR confirmed CLOSED (gh-verified, closedAt 2026-11-28); closes as stale/conflicting, work preserved on branch"
       ],
       "notes": "Repo retired 2026-11-02: abandoned online-only (102/102 branches + 3/3 tags on origin, wiki log.md:23). Reopening reopens a retired project.",
       "labels": [],
@@ -3138,14 +3143,15 @@
       "title": "audit: default profile missing from desktop selector — investigation",
       "state": "closed",
       "status": "closed",
-      "next_action": "Await upstream review",
+      "next_action": "No action - closed unmerged by owner 2026-11-28 (stale/conflicting); work preserved on branch",
       "evidence_tier": "backfill 2026-11-08: open-author PR recorded from live gh search prs (state=open; url and createdAt from live)",
       "filed_at": "2026-09-27T09:16:13Z",
-      "last_action": "2026-11-28T11:13:49Z",
+      "last_action": "2026-11-30T03:21:50Z",
       "url": "https://github.com/ether-btc/wiki/pull/6",
       "actions_taken": [
         "Filed: audit: default profile missing from desktop selector — investigation",
-        "Closed stale PR (null mergeability); work preserved on branch"
+        "Closed stale PR (null mergeability); work preserved on branch",
+        "Monitor 2026-11-30 tick: PR confirmed CLOSED (gh-verified, closedAt 2026-11-28); closes as stale/conflicting, work preserved on branch"
       ],
       "notes": "",
       "labels": [],
@@ -3223,14 +3229,15 @@
       "title": "docs: file PROMPRO Alchemy canary",
       "state": "closed",
       "status": "closed",
-      "next_action": "Await upstream review",
+      "next_action": "No action - closed unmerged by owner 2026-11-28 (stale/conflicting); work preserved on branch",
       "evidence_tier": "backfill 2026-11-08: open-author PR recorded from live gh search prs (state=open; url and createdAt from live)",
       "filed_at": "2026-09-24T06:03:38Z",
-      "last_action": "2026-11-28T11:13:48Z",
+      "last_action": "2026-11-30T03:21:50Z",
       "url": "https://github.com/ether-btc/wiki/pull/5",
       "actions_taken": [
         "Filed: docs: file PROMPRO Alchemy canary",
-        "Closed stale PR (null mergeability); work preserved on branch"
+        "Closed stale PR (null mergeability); work preserved on branch",
+        "Monitor 2026-11-30 tick: PR confirmed CLOSED (gh-verified, closedAt 2026-11-28); closes as stale/conflicting, work preserved on branch"
       ],
       "notes": "",
       "labels": [],
@@ -3244,14 +3251,15 @@
       "title": "docs: file Understand Anything Hermes PRAXIS assessment",
       "state": "closed",
       "status": "closed",
-      "next_action": "Await upstream review",
+      "next_action": "No action - closed unmerged by owner 2026-11-28 (stale/conflicting); work preserved on branch",
       "evidence_tier": "backfill 2026-11-08: open-author PR recorded from live gh search prs (state=open; url and createdAt from live)",
       "filed_at": "2026-09-12T19:29:39Z",
-      "last_action": "2026-11-28T11:13:48Z",
+      "last_action": "2026-11-30T03:21:49Z",
       "url": "https://github.com/ether-btc/wiki/pull/4",
       "actions_taken": [
         "Filed: docs: file Understand Anything Hermes PRAXIS assessment",
-        "Closed stale PR (null mergeability); work preserved on branch"
+        "Closed stale PR (null mergeability); work preserved on branch",
+        "Monitor 2026-11-30 tick: PR confirmed CLOSED (gh-verified, closedAt 2026-11-28); closes as stale/conflicting, work preserved on branch"
       ],
       "notes": "",
       "labels": [],
@@ -3265,14 +3273,15 @@
       "title": "audit(prompro): PR #35 attestation remediation checkpoint — locally verified, review-gated",
       "state": "closed",
       "status": "closed",
-      "next_action": "Await upstream review",
+      "next_action": "No action - closed unmerged by owner 2026-11-28 (stale/conflicting); work preserved on branch",
       "evidence_tier": "backfill 2026-11-08: open-author PR recorded from live gh search prs (state=open; url and createdAt from live)",
       "filed_at": "2026-09-12T18:57:06Z",
-      "last_action": "2026-11-28T11:13:47Z",
+      "last_action": "2026-11-30T03:21:48Z",
       "url": "https://github.com/ether-btc/wiki/pull/3",
       "actions_taken": [
         "Filed: audit(prompro): PR #35 attestation remediation checkpoint — locally verified, review-gated",
-        "Closed stale PR (null mergeability); work preserved on branch"
+        "Closed stale PR (null mergeability); work preserved on branch",
+        "Monitor 2026-11-30 tick: PR confirmed CLOSED (gh-verified, closedAt 2026-11-28); closes as stale/conflicting, work preserved on branch"
       ],
       "notes": "",
       "labels": [],
@@ -3286,15 +3295,16 @@
       "title": "fix(security): three input-validation bugs in get/isWithinDirectory/validateRepoUrl",
       "state": "closed",
       "status": "closed",
-      "next_action": "Await upstream review",
+      "next_action": "No action - upstream author landed equivalent fixes (#104, #155) and closed with thanks 2026-11-25; do not re-open",
       "evidence_tier": "backfill 2026-11-08: open-author PR recorded from live gh search prs (state=open; url and createdAt from live)",
       "filed_at": "2026-08-29T18:01:47Z",
-      "last_action": "2026-08-29T18:01:47Z",
+      "last_action": "2026-11-30T03:13:50Z",
       "url": "https://github.com/zcaceres/markdownify-mcp/pull/135",
       "actions_taken": [
-        "Filed: fix(security): three input-validation bugs in get/isWithinDirectory/validateRepoUrl"
+        "Filed: fix(security): three input-validation bugs in get/isWithinDirectory/validateRepoUrl",
+        "Monitor 2026-11-30: PR closed unmerged by upstream author zcaceres 2026-11-25T20:59:18Z with comment 'All three fixes from this PR have now been landed ... Thanks for the audit and PR!'"
       ],
-      "notes": "",
+      "notes": "Closed by upstream, not by me; audit findings landed via #104 and #155. Credit is upstream's now.",
       "labels": [],
       "is_upstream": true
     },
@@ -3306,14 +3316,15 @@
       "title": "feat(model): add /model <name> --chat for per-chat sticky model selection",
       "state": "closed",
       "status": "closed",
-      "next_action": "Await upstream review",
+      "next_action": "No action - closed unmerged by owner 2026-11-28 (stale/conflicting); work preserved on branch",
       "evidence_tier": "backfill 2026-11-08: open-author PR recorded from live gh search prs (state=open; url and createdAt from live)",
       "filed_at": "2026-08-25T12:19:03Z",
-      "last_action": "2026-11-28T11:13:35Z",
+      "last_action": "2026-11-30T03:21:43Z",
       "url": "https://github.com/ether-btc/hermes-agent/pull/4",
       "actions_taken": [
         "Filed: feat(model): add /model <name> --chat for per-chat sticky model selection",
-        "Closed stale PR (null mergeability); work preserved on branch"
+        "Closed stale PR (null mergeability); work preserved on branch",
+        "Monitor 2026-11-30 tick: PR confirmed CLOSED (gh-verified, closedAt 2026-11-28); closes as stale/conflicting, work preserved on branch"
       ],
       "notes": "",
       "labels": [],
@@ -3347,14 +3358,15 @@
       "title": "rebuild/v0.6.1: bring local master in sync with origin/master + ship v0.6.1",
       "state": "closed",
       "status": "closed",
-      "next_action": "Await upstream review",
+      "next_action": "No action - closed unmerged by owner 2026-11-28 (stale/conflicting); work preserved on branch",
       "evidence_tier": "backfill 2026-11-08: open-author PR recorded from live gh search prs (state=open; url and createdAt from live)",
       "filed_at": "2026-08-09T18:12:46Z",
-      "last_action": "2026-11-28T11:13:22Z",
+      "last_action": "2026-11-30T03:21:47Z",
       "url": "https://github.com/ether-btc/rust-cave-001/pull/15",
       "actions_taken": [
         "Filed: rebuild/v0.6.1: bring local master in sync with origin/master + ship v0.6.1",
-        "Closed stale conflicting PR; work preserved on branch"
+        "Closed stale conflicting PR; work preserved on branch",
+        "Monitor 2026-11-30 tick: PR confirmed CLOSED (gh-verified, closedAt 2026-11-28); closes as stale/conflicting, work preserved on branch"
       ],
       "notes": "",
       "labels": [],
@@ -3368,13 +3380,16 @@
       "title": "fix: tolerate None tool_calls in _serialize_messages",
       "state": "open",
       "status": "pending_review",
-      "next_action": "Await upstream review",
+      "next_action": "Await an upstream reviewer. The required-review state no longer resolves (reviewDecision null) and no reviewer has acted; nothing actionable from me. Cause of the flip is INFERRED, not proven (see action).",
       "evidence_tier": "backfill 2026-11-08: open-author PR recorded from live gh search prs (state=open; url and createdAt from live)",
       "filed_at": "2026-08-09T10:14:26Z",
-      "last_action": "2026-08-09T10:14:26Z",
+      "last_action": "2026-11-30T03:35:32Z",
       "url": "https://github.com/stephenschoettler/hermes-lcm/pull/518",
       "actions_taken": [
-        "Filed: fix: tolerate None tool_calls in _serialize_messages"
+        "Filed: fix: tolerate None tool_calls in _serialize_messages",
+        "Monitor 2026-11-30 tick: reviewDecision flipped REVIEW_REQUIRED -> empty while head SHA unchanged and zero reviews exist. Cause: repo required-review protection was removed (GET branches/main/protection 404, GET /rulesets []). No review was submitted or dismissed.",
+        "Monitor 2026-11-30 tick: reviewDecision flipped REVIEW_REQUIRED -> null while head SHA ee423f1 unchanged and GraphQL shows ZERO reviews on the PR (no submission, no dismissal). Repo-side required-review rule changed, not a review event.",
+        "Monitor 2026-11-30 tick: reviewDecision flipped REVIEW_REQUIRED -> null; head SHA unchanged; GraphQL shows ZERO reviews (no submission, no dismissal) and the timeline has no reviewed/dismissed_review event. CAUSE INFERRED (not proven): a repo-side required-review rule changed. branches/main/protection returns 404 and /rulesets returns [] to this token, but those endpoints are admin-gated - 404/[] cannot distinguish 'no rule' from 'not an admin', so this is an inference, not evidence of removal."
       ],
       "notes": "",
       "labels": [],
@@ -3388,13 +3403,16 @@
       "title": "fix: log hermes_cli import failure instead of silently swallowing it",
       "state": "open",
       "status": "pending_review",
-      "next_action": "Await upstream review",
+      "next_action": "Await an upstream reviewer. The required-review state no longer resolves (reviewDecision null) and no reviewer has acted; nothing actionable from me. Cause of the flip is INFERRED, not proven (see action).",
       "evidence_tier": "backfill 2026-11-08: open-author PR recorded from live gh search prs (state=open; url and createdAt from live)",
       "filed_at": "2026-08-07T12:31:27Z",
-      "last_action": "2026-08-07T12:31:27Z",
+      "last_action": "2026-11-30T03:35:31Z",
       "url": "https://github.com/stephenschoettler/hermes-lcm/pull/515",
       "actions_taken": [
-        "Filed: fix: log hermes_cli import failure instead of silently swallowing it"
+        "Filed: fix: log hermes_cli import failure instead of silently swallowing it",
+        "Monitor 2026-11-30 tick: reviewDecision flipped REVIEW_REQUIRED -> empty while head SHA unchanged and zero reviews exist. Cause: repo required-review protection was removed (GET branches/main/protection 404, GET /rulesets []). No review was submitted or dismissed.",
+        "Monitor 2026-11-30 tick: reviewDecision flipped REVIEW_REQUIRED -> null while head SHA d05cc84 unchanged and GraphQL shows ZERO reviews on the PR (no submission, no dismissal). Protection/ruleset endpoints are not visible to this token (branches/main/protection 404, /rulesets []), so the repo-side required-review rule is the cause - not a review event.",
+        "Monitor 2026-11-30 tick: reviewDecision flipped REVIEW_REQUIRED -> null; head SHA unchanged; GraphQL shows ZERO reviews (no submission, no dismissal) and the timeline has no reviewed/dismissed_review event. CAUSE INFERRED (not proven): a repo-side required-review rule changed. branches/main/protection returns 404 and /rulesets returns [] to this token, but those endpoints are admin-gated - 404/[] cannot distinguish 'no rule' from 'not an admin', so this is an inference, not evidence of removal."
       ],
       "notes": "",
       "labels": [],
@@ -3428,14 +3446,15 @@
       "title": "fix: preserve user-installed packages during runtime repair (mnemosyne-oss/mnemosyne#537)",
       "state": "closed",
       "status": "closed",
-      "next_action": "Await upstream review",
+      "next_action": "No action - closed unmerged by owner 2026-11-28 (stale/conflicting); work preserved on branch",
       "evidence_tier": "backfill 2026-11-08: open-author PR recorded from live gh search prs (state=open; url and createdAt from live)",
       "filed_at": "2026-07-27T17:30:51Z",
-      "last_action": "2026-11-28T11:13:29Z",
+      "last_action": "2026-11-30T03:21:42Z",
       "url": "https://github.com/ether-btc/hermes-agent/pull/3",
       "actions_taken": [
         "Filed: fix: preserve user-installed packages during runtime repair (mnemosyne-oss/mnemosyne#537)",
-        "Closed stale PR (null mergeability); work preserved on branch"
+        "Closed stale PR (null mergeability); work preserved on branch",
+        "Monitor 2026-11-30 tick: PR confirmed CLOSED (gh-verified, closedAt 2026-11-28); closes as stale/conflicting, work preserved on branch"
       ],
       "notes": "",
       "labels": [],
@@ -3631,16 +3650,17 @@
       "title": "catalog: re-pin inventory-reminder to v1.1.0",
       "state": "closed",
       "status": "merged",
-      "next_action": "MERGED upstream 2026-11-24T10:16:48Z (gh-verified 2026-11-27) - inventory-reminder@5ec3879 landed, PR head 7efb8c6 re-pinned it, ether-btc reply 2026-11-23T04:35Z answered teknium1's round-2 ask. No further action.",
+      "next_action": "Upstream merged 2026-11-24 (catalog now pins inventory-reminder v1.1.0 @5ec3879 = the credential-leak fix). LOCAL GAP: installed scanner ~/.hermes/scripts/system-inventory.py is still the pre-fix variant and leaks a literal model.api_key into inventory.json/INVENTORY.md; weekly inventory-refresh cron runs the stale copy. Needs operator go to refresh the installed scanner.",
       "evidence_tier": "tier_3",
       "filed_at": "2026-11-18T20:12:26Z",
-      "last_action": "2026-11-27T04:00:00Z",
+      "last_action": "2026-11-30T03:22:30Z",
       "url": "https://github.com/NousResearch/hermes-agent/pull/157540",
       "actions_taken": [
         "Filed: catalog: re-pin inventory-reminder to v1.1.0",
-        "Monitor: new PR on my list, not in registry; filed it (created 2026-11-18); CHANGES_REQUESTED by teknium1 2026-11-22 (earlier .env-read and description asks fixed; new issue is the literal model.api_key leak)"
+        "Monitor: new PR on my list, not in registry; filed it (created 2026-11-18); CHANGES_REQUESTED by teknium1 2026-11-22 (earlier .env-read and description asks fixed; new issue is the literal model.api_key leak)",
+        "Monitor 2026-11-30 tick: PR confirmed MERGED upstream (mergedAt 2026-11-24T10:16:48Z by teknium1). Verified upstream plugin-catalog/inventory-reminder.yaml now pins sha 5ec3879 v1.1.0 (contains commit 5ec3879 fix(providers): never emit a literal credential value). No matching bridge exists in ~/.hermes/local-patches/patches.manifest.json, so nothing to retire there."
       ],
-      "notes": "",
+      "notes": "Fix landed UPSTREAM; the fix is NOT live on this host - installed scanner blob 11de6476 predates it. Proven empirically: installed scanner emits the literal key, repo HEAD 5ec3879 emits REDACTED. No live secret exposed today only because ~/.hermes/config.yaml model.api_key is a ${} ref; leak is latent.",
       "labels": [],
       "is_upstream": true
     },
@@ -3652,13 +3672,14 @@
       "title": "fix(mcp): ignore empty stdio args placeholder (exact-empty only, preserves whitespace)",
       "state": "open",
       "status": "pending_review",
-      "next_action": "Await upstream review",
+      "next_action": "Maintainer must approve the first-time-contributor run-approval gate, then CI runs; competing PR #26907 (LeonSGP43) targets the same issue #26886 with a broader str.strip() normalisation. Nothing for me to do.",
       "evidence_tier": "mergeable_state=blocked (first-time-contributor run-approval gate); mergeable=true; branch fix/26886-mcp-empty-args-exact @ 7870b45219 on ether-btc fork; references #26886 and #26907",
       "filed_at": "2026-11-28T11:33:24Z",
-      "last_action": "2026-11-28T11:33:24Z",
+      "last_action": "2026-11-30T03:22:31Z",
       "url": "https://github.com/NousResearch/hermes-agent/pull/161091",
       "actions_taken": [
-        "Filed: fix(mcp): ignore empty stdio args placeholder (exact-empty only, preserves whitespace)"
+        "Filed: fix(mcp): ignore empty stdio args placeholder (exact-empty only, preserves whitespace)",
+        "Monitor 2026-11-30 tick: PR still OPEN (created 2026-11-28), mergeable=true, mergeable_state=blocked on the maintainer-only first-time-contributor CI gate. head 7870b45 unchanged."
       ],
       "notes": "",
       "labels": [],
@@ -4893,7 +4914,7 @@
     }
   ],
   "version": "1.1.1",
-  "last_synced": "2026-11-28T11:33:46Z",
+  "last_synced": "2026-11-30T03:35:32Z",
   "account": "ether-btc",
   "activity_log": [
     {
@@ -6970,6 +6991,132 @@
       "type": "filed",
       "ref": "NousResearch/hermes-agent#161091",
       "desc": "Filed: fix(mcp): ignore empty stdio args placeholder (exact-empty only, preserves whitespace)"
+    },
+    {
+      "ts": "2026-11-30T03:13:50Z",
+      "type": "status_update",
+      "ref": "zcaceres/markdownify-mcp#135",
+      "desc": "closed Monitor 2026-11-30: PR closed unmerged by upstream author zcaceres 2026-11-25T20:59:18Z with comment 'All three fixes from this PR have now been landed ... Thanks for the audit and PR!'"
+    },
+    {
+      "ts": "2026-11-30T03:21:43Z",
+      "type": "status_update",
+      "ref": "ether-btc/hermes-agent#3",
+      "desc": "closed Monitor 2026-11-30 tick: PR confirmed CLOSED (gh-verified, closedAt 2026-11-28); closes as stale/conflicting, work preserved on branch"
+    },
+    {
+      "ts": "2026-11-30T03:21:43Z",
+      "type": "status_update",
+      "ref": "ether-btc/hermes-agent#4",
+      "desc": "closed Monitor 2026-11-30 tick: PR confirmed CLOSED (gh-verified, closedAt 2026-11-28); closes as stale/conflicting, work preserved on branch"
+    },
+    {
+      "ts": "2026-11-30T03:21:44Z",
+      "type": "status_update",
+      "ref": "ether-btc/hermes-agent#9",
+      "desc": "closed Monitor 2026-11-30 tick: PR confirmed CLOSED (gh-verified, closedAt 2026-11-28); closes as stale/conflicting, work preserved on branch"
+    },
+    {
+      "ts": "2026-11-30T03:21:45Z",
+      "type": "status_update",
+      "ref": "ether-btc/prompro#101",
+      "desc": "closed Monitor 2026-11-30 tick: PR confirmed CLOSED (gh-verified, closedAt 2026-11-28); closes as stale/conflicting, work preserved on branch"
+    },
+    {
+      "ts": "2026-11-30T03:21:46Z",
+      "type": "status_update",
+      "ref": "ether-btc/prompro#102",
+      "desc": "closed Monitor 2026-11-30 tick: PR confirmed CLOSED (gh-verified, closedAt 2026-11-28); closes as stale/conflicting, work preserved on branch"
+    },
+    {
+      "ts": "2026-11-30T03:21:47Z",
+      "type": "status_update",
+      "ref": "ether-btc/prompro#136",
+      "desc": "closed Monitor 2026-11-30 tick: PR confirmed CLOSED (gh-verified, closedAt 2026-11-28); closes as stale/conflicting, work preserved on branch"
+    },
+    {
+      "ts": "2026-11-30T03:21:48Z",
+      "type": "status_update",
+      "ref": "ether-btc/rust-cave-001#15",
+      "desc": "closed Monitor 2026-11-30 tick: PR confirmed CLOSED (gh-verified, closedAt 2026-11-28); closes as stale/conflicting, work preserved on branch"
+    },
+    {
+      "ts": "2026-11-30T03:21:48Z",
+      "type": "status_update",
+      "ref": "ether-btc/wiki#3",
+      "desc": "closed Monitor 2026-11-30 tick: PR confirmed CLOSED (gh-verified, closedAt 2026-11-28); closes as stale/conflicting, work preserved on branch"
+    },
+    {
+      "ts": "2026-11-30T03:21:49Z",
+      "type": "status_update",
+      "ref": "ether-btc/wiki#4",
+      "desc": "closed Monitor 2026-11-30 tick: PR confirmed CLOSED (gh-verified, closedAt 2026-11-28); closes as stale/conflicting, work preserved on branch"
+    },
+    {
+      "ts": "2026-11-30T03:21:50Z",
+      "type": "status_update",
+      "ref": "ether-btc/wiki#5",
+      "desc": "closed Monitor 2026-11-30 tick: PR confirmed CLOSED (gh-verified, closedAt 2026-11-28); closes as stale/conflicting, work preserved on branch"
+    },
+    {
+      "ts": "2026-11-30T03:21:51Z",
+      "type": "status_update",
+      "ref": "ether-btc/wiki#6",
+      "desc": "closed Monitor 2026-11-30 tick: PR confirmed CLOSED (gh-verified, closedAt 2026-11-28); closes as stale/conflicting, work preserved on branch"
+    },
+    {
+      "ts": "2026-11-30T03:22:30Z",
+      "type": "status_update",
+      "ref": "NousResearch/hermes-agent#157540",
+      "desc": "merged Monitor 2026-11-30 tick: PR confirmed MERGED upstream (mergedAt 2026-11-24T10:16:48Z by teknium1). Verified upstream plugin-catalog/inventory-reminder.yaml now pins sha 5ec3879 v1.1.0 (contains commit 5ec3879 fix(providers): never emit a literal credential value). No matching bridge exists in ~/.hermes/local-patches/patches.manifest.json, so nothing to retire there."
+    },
+    {
+      "ts": "2026-11-30T03:22:31Z",
+      "type": "status_update",
+      "ref": "NousResearch/hermes-agent#161091",
+      "desc": "pending_review Monitor 2026-11-30 tick: PR still OPEN (created 2026-11-28), mergeable=true, mergeable_state=blocked on the maintainer-only first-time-contributor CI gate. head 7870b45 unchanged."
+    },
+    {
+      "ts": "2026-11-30T03:22:31Z",
+      "type": "status_update",
+      "ref": "stephenschoettler/hermes-lcm#515",
+      "desc": "pending_review Monitor 2026-11-30 tick: reviewDecision flipped REVIEW_REQUIRED -> empty while head SHA unchanged and zero reviews exist. Cause: repo required-review protection was removed (GET branches/main/protection 404, GET /rulesets []). No review was submitted or dismissed."
+    },
+    {
+      "ts": "2026-11-30T03:22:32Z",
+      "type": "status_update",
+      "ref": "stephenschoettler/hermes-lcm#518",
+      "desc": "pending_review Monitor 2026-11-30 tick: reviewDecision flipped REVIEW_REQUIRED -> empty while head SHA unchanged and zero reviews exist. Cause: repo required-review protection was removed (GET branches/main/protection 404, GET /rulesets []). No review was submitted or dismissed."
+    },
+    {
+      "ts": "2026-11-30T03:22:33Z",
+      "type": "status_update",
+      "ref": "NousResearch/hermes-agent#100593",
+      "desc": "pending_review Monitor 2026-11-30 tick: head 5fe58ba -> 7df8d04, a merge of current main into the branch by author mauricio0209 on 2026-11-25. No review or state change."
+    },
+    {
+      "ts": "2026-11-30T03:33:26Z",
+      "type": "status_update",
+      "ref": "stephenschoettler/hermes-lcm#515",
+      "desc": "pending_review Monitor 2026-11-30 tick: reviewDecision flipped REVIEW_REQUIRED -> null while head SHA d05cc84 unchanged and GraphQL shows ZERO reviews on the PR (no submission, no dismissal). Protection/ruleset endpoints are not visible to this token (branches/main/protection 404, /rulesets []), so the repo-side required-review rule is the cause - not a review event."
+    },
+    {
+      "ts": "2026-11-30T03:33:26Z",
+      "type": "status_update",
+      "ref": "stephenschoettler/hermes-lcm#518",
+      "desc": "pending_review Monitor 2026-11-30 tick: reviewDecision flipped REVIEW_REQUIRED -> null while head SHA ee423f1 unchanged and GraphQL shows ZERO reviews on the PR (no submission, no dismissal). Repo-side required-review rule changed, not a review event."
+    },
+    {
+      "ts": "2026-11-30T03:35:32Z",
+      "type": "status_update",
+      "ref": "stephenschoettler/hermes-lcm#515",
+      "desc": "pending_review Monitor 2026-11-30 tick: reviewDecision flipped REVIEW_REQUIRED -> null; head SHA unchanged; GraphQL shows ZERO reviews (no submission, no dismissal) and the timeline has no reviewed/dismissed_review event. CAUSE INFERRED (not proven): a repo-side required-review rule changed. branches/main/protection returns 404 and /rulesets returns [] to this token, but those endpoints are admin-gated - 404/[] cannot distinguish 'no rule' from 'not an admin', so this is an inference, not evidence of removal."
+    },
+    {
+      "ts": "2026-11-30T03:35:32Z",
+      "type": "status_update",
+      "ref": "stephenschoettler/hermes-lcm#518",
+      "desc": "pending_review Monitor 2026-11-30 tick: reviewDecision flipped REVIEW_REQUIRED -> null; head SHA unchanged; GraphQL shows ZERO reviews (no submission, no dismissal) and the timeline has no reviewed/dismissed_review event. CAUSE INFERRED (not proven): a repo-side required-review rule changed. branches/main/protection returns 404 and /rulesets returns [] to this token, but those endpoints are admin-gated - 404/[] cannot distinguish 'no rule' from 'not an admin', so this is an inference, not evidence of removal."
     }
   ]
 }
