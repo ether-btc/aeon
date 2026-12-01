@@ -3684,6 +3684,27 @@
       "notes": "",
       "labels": [],
       "is_upstream": true
+    },
+    {
+      "id": "ether-btc/decider-bot#1",
+      "repo": "ether-btc/decider-bot",
+      "number": 1,
+      "type": "pr",
+      "title": "fix: Amos naming consistency, drop-path coverage, and the red live-contract check",
+      "state": "closed",
+      "status": "merged",
+      "next_action": "Merged upstream 2026-11-30 (merge commit 166956f). No further action.",
+      "evidence_tier": "tier_3",
+      "filed_at": "2026-11-30T13:21:29Z",
+      "last_action": "2026-12-01T07:57:27Z",
+      "url": "https://github.com/ether-btc/decider-bot/pull/1",
+      "actions_taken": [
+        "Filed: fix: Amos naming consistency, drop-path coverage, and the red live-contract check",
+        "Registered 2026-12-01 by aeon-registry-sync: PR was filed+merged 2026-11-30 but never added to the registry (gap found by cross-checking live author PRs against registry ids). sync reconciled it to closed/merged."
+      ],
+      "notes": "Backfilled by the 2026-12-01 daily sync run. Evidence tier_3: fix demonstrated — PR merged via GitHub API, merge_commit_sha 166956f963fcd0cce798c8929c25193f08b0fcbd, merged_at 2026-11-30T14:06:24Z, head b558eead. Repo ether-btc/decider-bot is private.",
+      "labels": [],
+      "is_upstream": true
     }
   ],
   "issues": [
@@ -4914,7 +4935,7 @@
     }
   ],
   "version": "1.1.1",
-  "last_synced": "2026-11-30T03:35:32Z",
+  "last_synced": "2026-12-01T07:57:27Z",
   "account": "ether-btc",
   "activity_log": [
     {
@@ -7117,6 +7138,18 @@
       "type": "status_update",
       "ref": "stephenschoettler/hermes-lcm#518",
       "desc": "pending_review Monitor 2026-11-30 tick: reviewDecision flipped REVIEW_REQUIRED -> null; head SHA unchanged; GraphQL shows ZERO reviews (no submission, no dismissal) and the timeline has no reviewed/dismissed_review event. CAUSE INFERRED (not proven): a repo-side required-review rule changed. branches/main/protection returns 404 and /rulesets returns [] to this token, but those endpoints are admin-gated - 404/[] cannot distinguish 'no rule' from 'not an admin', so this is an inference, not evidence of removal."
+    },
+    {
+      "ts": "2026-12-01T07:56:24Z",
+      "type": "filed",
+      "ref": "ether-btc/decider-bot#1",
+      "desc": "Filed: fix: Amos naming consistency, drop-path coverage, and the red live-contract check"
+    },
+    {
+      "ts": "2026-12-01T07:57:27Z",
+      "type": "status_update",
+      "ref": "ether-btc/decider-bot#1",
+      "desc": "Registered 2026-12-01 by aeon-registry-sync: PR was filed+merged 2026-11-30 but never added to the registry (gap found by cross-checking live author PRs against registry ids). sync reconciled it to closed/merged."
     }
   ]
 }
