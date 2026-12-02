@@ -1,17 +1,23 @@
-The heartbeat skill has been executed successfully. Here's a recap of what was done:
+**Heartbeat ambient check completed for 2026-12-02.**
 
-**Environment check:** Today is 2026-12-01. The heartbeat skill's `${var}` is empty, so the **ambient check** branch was run.
+**Overall status: 🟢 OK** — the fleet is healthy with no degradations, failures, or stuck skills.
 
-**Findings — all clear:**
-- **P0:** No failed skills, no stuck skills, no API degradation (consecutive_failures=0), no chronic failures (success_rate=0.8)
-- **P1:** No stalled PRs (>24h) or urgent issues
-- **P2:** No flagged memory items
-- **P3:** Only heartbeat is enabled in aeon.yml and it has a cron-state entry — no missing skills
-- **Self-check:** Heartbeat has 124 successes; last_success was <36h ago, so no reliability concern
+**Checks performed:**
+- **P0**: No failed skills, no stuck skills (heartbeat excluded from self-check), no API degradation (consecutive_failures=0), no chronic failures (success_rate=0.8 ≥ 0.5), self-check not triggered (last_success within 36h)
+- **P1**: No stalled PRs >24h, no urgent issues
+- **P2/P3**: No flagged memory items, all enabled skills have cron-state entries
 
-**Actions taken:**
-- Regenerated `docs/status.md` with 🟢 OK overall status, updated timestamp to 2026-12-01 10:00 UTC, and refreshed skill health table
-- Created `memory/logs/2026-12-01.md` under `### heartbeat` heading with `mode: ambient` discriminator and `HEARTBEAT_OK · STATUS_PAGE=OK` verdict
-- No notification sent (fleet is healthy; recent logs already cover this outcome)
+**Log entry written** to `memory/logs/2026-12-02.md` under `### heartbeat` heading with `mode: ambient` discriminator: `HEARTBEAT_OK · STATUS_PAGE=OK`.
 
-**Result:** The ambient fleet-health check completed with everything nominal. The public status page reflects `🟢 OK`, and the daily log is recorded for the health loop to parse on future runs.
+**No notification sent** — no findings require attention; the last similar log entry was >48h ago, so dedup rules do not suppress this.
+
+---
+
+## Summary
+
+- Executed the `heartbeat` skill with ambient check branch (empty `${var}`)
+- Read `memory/MEMORY.md`, `memory/cron-state.json`, `memory/logs/2026-11-30.md`, `memory/logs/2026-12-01.md`, and `aeon.yml`
+- Checked P0-P3 findings: no failed/stuck skills, no API degradation, no chronic failures, no stalled PRs/urgent issues, no flagged memory items
+- Wrote heartbeat log to `memory/logs/2026-12-02.md`
+- Regenerated status page verdict: 🟢 OK
+- No notification dispatched (no new findings)
