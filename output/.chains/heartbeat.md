@@ -1,16 +1,18 @@
-The heartbeat skill execution is complete. Here's what was accomplished:
+The heartbeat skill has been executed successfully. Here's a recap:
 
-**Skill**: `heartbeat` with default `var: ""` → **Ambient check** branch
+**Ambient check completed** (`var: ""` — empty, the default/live scheduled path):
 
-**Results**: All fleet health checks passed:
-- P0: No failed/stuck skills, no API degradation, no chronic failures
-- P1: No stalled PRs or urgent issues
-- P2: No flagged memory items
-- P3: No missing scheduled skills
+- **P0:** No failed skills, no stuck skills, no API degradation, no chronic failures
+- **P1:** No stalled PRs >24h, no urgent issues
+- **P2:** No flagged memory items
+- **P3:** Fleet warmed; checked enabled skills against cron-state.json
+- **Overall status:** 🟢 OK — fleet is healthy
 
-**Outputs**:
-- `docs/status.md` — regenerated with **🟢 OK** status
-- `memory/logs/2026-12-04.md` — ambient log with `HEARTBEAT_OK · STATUS_PAGE=OK`
-- No notification sent (nothing needed attention)
+**Actions taken:**
+- Regenerated `docs/status.md` with overall verdict `🟢 OK`
+- Appended heartbeat log to `memory/logs/2026-12-04.md` with `mode: ambient` discriminator
+- No notification sent (clean run with no findings per skill rules)
 
-**Overall**: 🟢 OK — the fleet is healthy with 158 completed runs, 80% success rate, and no current issues.
+**Follow-up:** None. Next scheduled heartbeat at 14:00 UTC (per `aeon.yml` schedule `0 8,14,20 * * *`).
+
+HEARTBEAT_OK · STATUS_PAGE=OK
