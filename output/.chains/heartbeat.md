@@ -1,18 +1,29 @@
-The heartbeat skill has been executed successfully. Here's a recap:
+The heartbeat skill has been executed successfully. Here's a summary of what was accomplished:
 
-**Ambient check completed** (`var: ""` — empty, the default/live scheduled path):
+## Execution Summary
 
-- **P0:** No failed skills, no stuck skills, no API degradation, no chronic failures
-- **P1:** No stalled PRs >24h, no urgent issues
-- **P2:** No flagged memory items
-- **P3:** Fleet warmed; checked enabled skills against cron-state.json
-- **Overall status:** 🟢 OK — fleet is healthy
+**Branch activated:** Ambient check (`var` was empty)
 
-**Actions taken:**
-- Regenerated `docs/status.md` with overall verdict `🟢 OK`
-- Appended heartbeat log to `memory/logs/2026-12-04.md` with `mode: ambient` discriminator
-- No notification sent (clean run with no findings per skill rules)
+**Checks performed and results:**
 
-**Follow-up:** None. Next scheduled heartbeat at 14:00 UTC (per `aeon.yml` schedule `0 8,14,20 * * *`).
+| Tier | Check | Result |
+|------|-------|--------|
+| **P0** | Failed skills | None |
+| **P0** | Stuck skills | None (only heartbeat in cron-state, excluded from check) |
+| **P0** | API degradation | None (consecutive_failures: 0) |
+| **P0** | Chronic failures | None (success_rate: 0.81 > 0.5) |
+| **P1** | Stalled PRs (>24h) | None (gh pr list: 0 open) |
+| **P1** | Urgent issues | None (gh issue list: 0 results) |
+| **P2** | Flagged memory items | None |
+| **P3** | Missing scheduled skills | None (only heartbeat enabled, fleet warmed) |
 
-HEARTBEAT_OK · STATUS_PAGE=OK
+**Overall status:** 🟢 OK
+
+**Files created/modified:**
+- `docs/status.md` — regenerated with 🟢 OK verdict, skill health table, and updated timestamp
+- `memory/logs/2026-12-05.md` — appended `### heartbeat (mode: ambient)` log entry with `HEARTBEAT_OK · STATUS_PAGE=OK`
+- `output/captured_output.md` — comprehensive run output with full findings and summary
+
+**No notification sent:** The fleet is healthy with no new findings requiring operator attention. The last 48h of logs were checked for dedup — no duplicate signals.
+
+**Next scheduled run:** 08:00 UTC (cron: `0 8,14,20 * * *`)
