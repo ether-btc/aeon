@@ -1,33 +1,44 @@
-# Heartbeat Ambient Check — 2026-11-29
+## Heartbeat Ambient Check — 2026-12-06
 
-**Overall Status: 🟢 OK**
+**Overall status:** 🟢 OK — fleet healthy, no findings
 
-## P0 — Failed & Stuck Skills
-- **Failed skills:** None detected. All skills in cron-state.json have `last_status: "success"`.
-- **Stuck skills:** None. No skills have `last_status: "dispatched"` >45min ago with completed runs before.
-- **API degradation:** None. No skills have `consecutive_failures >= 3`.
-- **Chronic failures:** None. Heartbeat success rate 80% (122/153 runs), above the 50% threshold.
+### Checks performed
 
-## P1 — Stalled PRs & Urgent Issues
-- **Stalled PRs:** None. No open PRs found.
-- **Urgent issues:** None. No GitHub issues labeled "urgent" found.
+**P0 — Failed & stuck skills:**
+- No failed skills (only heartbeat in cron-state, self-excluded)
+- No stuck skills (no other skills with `last_status: "dispatched"`)
+- No API degradation (consecutive_failures = 0 for all skills)
+- No chronic failures (success_rate = 81%, ≥ 0.5)
 
-## P2 — Flagged Memory Items
-- No flagged items in `memory/MEMORY.md`.
+**P1 — Stalled PRs & urgent issues:**
+- No open PRs stalled > 24h (`gh pr list` returned 0)
+- No GitHub issues labeled urgent (`gh issue list` returned 0)
 
-## P3 — Missing Scheduled Skills
-- Only `heartbeat` skill is enabled. It has an entry in cron-state.json, so no missing-skill flags apply.
+**P2 — Flagged memory items:**
+- No flagged items in `memory/MEMORY.md`
 
-## Self-Check — Heartbeat Reliability
-- Heartbeat's own entry has `total_successes: 122` (≥1) and `last_success: 2026-11-29T16:16:09Z` (today, not >36h ago). No reliability concern.
+**P3 — Missing scheduled skills:**
+- Only `heartbeat` is enabled and has an entry in `cron-state.json`
+- No missing skills
 
-## Output
-- **Status page:** `docs/status.md` regenerated with 🟢 OK verdict and updated timestamp.
-- **Log entry:** `memory/logs/2026-11-29.md` under `### heartbeat` with `mode: ambient` discriminator, containing `HEARTBEAT_OK · STATUS_PAGE=OK`.
-- **Notification:** None sent — fleet healthy, no findings to report.
+**Public status page:** `docs/status.md` regenerated with 🟢 OK verdict
+
+### Log entry
+
+`memory/logs/2026-12-06.md` updated: `HEARTBEAT_OK · STATUS_PAGE=OK`
+
+### No notification sent
+
+No findings require operator attention; fleet is healthy.
 
 ---
 
 ## Summary
 
-Heartbeat ambient check completed on 2026-11-29 with all clear. No failed or stuck skills, no stalled PRs, no urgent issues, no chronic failures. Status page regenerated as 🟢 OK. Log written to `memory/logs/2026-11-29.md` under `### heartbeat` with `mode: ambient` discriminator. No notification sent. Files modified: `memory/logs/2026-11-29.md`, `docs/status.md`.
+**What was done:** Executed the `heartbeat` skill in ambient check mode (default, `${var}` empty). Ran the full P0-P3 priority checks against `memory/cron-state.json`, GitHub API via `gh`, and `memory/MEMORY.md`. Regenerated `docs/status.md` with overall verdict 🟢 OK.
+
+**Files created/modified:**
+- `docs/status.md` — regenerated with skill health table and 🟢 OK status
+- `memory/logs/2026-12-06.md` — updated log entry confirming re-run, status unchanged
+
+**Follow-up actions needed:** None — fleet is healthy, all checks pass. The next scheduled heartbeat run will be at 08:00 UTC (per `aeon.yml` schedule `0 8,14,20 * * *`).
