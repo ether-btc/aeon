@@ -1768,40 +1768,42 @@
     },
     {
       "actions_taken": [
-        "Filed: adapters: harness adapter packs, first pack hermes-bot-mode (rebased onto v1.0.2, head eb373bc)"
+        "Filed: adapters: harness adapter packs, first pack hermes-bot-mode (rebased onto v1.0.2, head eb373bc)",
+        "2026-12-10 monitor: closed unmerged 2026-12-09 13:43Z (batch, no reason read)"
       ],
       "evidence_tier": "scratch-clone gates PASS x4; push verified via ls-remote; daily watchdog module-sop-pr-watch",
       "filed_at": "2026-10-05T10:42:16Z",
       "id": "MrTrenchTrucker/module-sop#1",
       "is_upstream": true,
       "labels": [],
-      "last_action": "2026-10-05T10:42:16Z",
-      "next_action": "Await upstream review",
+      "last_action": "2026-12-10T08:33:53Z",
+      "next_action": "none; do not re-open",
       "notes": "",
       "number": 1,
       "repo": "MrTrenchTrucker/module-sop",
-      "state": "open",
-      "status": "pending_review",
+      "state": "closed",
+      "status": "closed",
       "title": "adapters: harness adapter packs, first pack hermes-bot-mode (rebased onto v1.0.2, head eb373bc)",
       "type": "pr",
       "url": "https://github.com/MrTrenchTrucker/module-sop/pull/1"
     },
     {
       "actions_taken": [
-        "Filed: tools: gate robustness (rebased onto v1.0.2; + .pytest_cache non_module_dirs exemption, head bcb240d)"
+        "Filed: tools: gate robustness (rebased onto v1.0.2; + .pytest_cache non_module_dirs exemption, head bcb240d)",
+        "2026-12-10 monitor: closed unmerged 2026-12-09 13:43Z (batch, no reason read)"
       ],
       "evidence_tier": "74 tests OK incl new red-arm test_non_module_dirs_entry_is_exempt; push verified via ls-remote",
       "filed_at": "2026-10-05T10:42:17Z",
       "id": "MrTrenchTrucker/module-sop#2",
       "is_upstream": true,
       "labels": [],
-      "last_action": "2026-10-05T10:42:17Z",
-      "next_action": "Await upstream review",
+      "last_action": "2026-12-10T08:33:53Z",
+      "next_action": "none; do not re-open",
       "notes": "",
       "number": 2,
       "repo": "MrTrenchTrucker/module-sop",
-      "state": "open",
-      "status": "pending_review",
+      "state": "closed",
+      "status": "closed",
       "title": "tools: gate robustness (rebased onto v1.0.2; + .pytest_cache non_module_dirs exemption, head bcb240d)",
       "type": "pr",
       "url": "https://github.com/MrTrenchTrucker/module-sop/pull/2"
@@ -3185,15 +3187,16 @@
       "number": 38,
       "type": "pr",
       "title": "fix(jev-compact): thread-local bypass guard, update_model knob refresh, secret-source logging",
-      "state": "open",
-      "status": "pending_review",
-      "next_action": "Await upstream review",
+      "state": "closed",
+      "status": "closed",
+      "next_action": "none; do not re-open",
       "evidence_tier": "backfill 2026-11-08: open-author PR recorded from live gh search prs (state=open; url and createdAt from live)",
       "filed_at": "2026-09-25T14:30:09Z",
-      "last_action": "2026-09-25T14:30:09Z",
+      "last_action": "2026-12-10T08:33:54Z",
       "url": "https://github.com/TheEpTic/hermes-plugins/pull/38",
       "actions_taken": [
-        "Filed: fix(jev-compact): thread-local bypass guard, update_model knob refresh, secret-source logging"
+        "Filed: fix(jev-compact): thread-local bypass guard, update_model knob refresh, secret-source logging",
+        "2026-12-10 monitor: closed unmerged 2026-12-09 13:43Z (batch, no reason read)"
       ],
       "notes": "",
       "labels": [],
@@ -3466,17 +3469,19 @@
       "number": 1,
       "type": "pr",
       "title": "v1.1.0-nim: provider swap to NVIDIA NIM + multi-cycle audit hardening",
-      "state": "open",
-      "status": "pending_review",
-      "next_action": "Await upstream review",
+      "state": "closed",
+      "status": "closed",
+      "next_action": "none; upstream repo gone",
       "evidence_tier": "backfill 2026-11-08: open-author PR recorded from live gh search prs (state=open; url and createdAt from live)",
       "filed_at": "2026-07-23T13:48:59Z",
-      "last_action": "2026-07-23T13:48:59Z",
+      "last_action": "2026-12-10T08:47:15Z",
       "url": "https://github.com/ohtokaah-sys/hermes-plugin-conclusion-anchor/pull/1",
       "actions_taken": [
-        "Filed: v1.1.0-nim: provider swap to NVIDIA NIM + multi-cycle audit hardening"
+        "Filed: v1.1.0-nim: provider swap to NVIDIA NIM + multi-cycle audit hardening",
+        "2026-12-10 monitor: closed unmerged 2026-12-09 13:43Z (batch, no reason read)",
+        "2026-12-10 retired: upstream repo 404 (terminal marker, not live-verified)"
       ],
-      "notes": "",
+      "notes": "2026-12-10 hand-edit, disclosed: upstream repo returns HTTP 404 (repo deleted or made private; user ohtokaah-sys still exists), re-verified via gh api. state/status=closed is a TERMINAL MARKER, not a live-verified GitHub state; retired so sync stops failing closed on it.",
       "labels": [],
       "is_upstream": true
     },
@@ -3486,15 +3491,16 @@
       "number": 5,
       "type": "pr",
       "title": "fix(status): resolve Python 3.11 SyntaxError in nested f-string",
-      "state": "open",
-      "status": "pending_review",
-      "next_action": "Await upstream review",
+      "state": "closed",
+      "status": "closed",
+      "next_action": "none; do not re-open",
       "evidence_tier": "backfill 2026-11-08: open-author PR recorded from live gh search prs (state=open; url and createdAt from live)",
       "filed_at": "2026-07-14T21:43:28Z",
-      "last_action": "2026-07-14T21:43:28Z",
+      "last_action": "2026-12-10T08:33:52Z",
       "url": "https://github.com/AxDSan/planforge-hermes/pull/5",
       "actions_taken": [
-        "Filed: fix(status): resolve Python 3.11 SyntaxError in nested f-string"
+        "Filed: fix(status): resolve Python 3.11 SyntaxError in nested f-string",
+        "2026-12-10 monitor: closed unmerged 2026-12-09 13:43Z (batch, no reason read)"
       ],
       "notes": "",
       "labels": [],
@@ -4672,8 +4678,8 @@
       "number": 126860,
       "type": "issue",
       "title": "COMMENT filed: de-DE reproduction of elevated-install admin-owned tools (WinError 5) + retry_held discriminator + working repair",
-      "state": "open",
-      "status": "pending_review",
+      "state": "closed",
+      "status": "closed",
       "next_action": "Await upstream review",
       "evidence_tier": "comment 6119890428: reproduced on a16 (de-DE Win11 26200, update to 8a7a5a90); icacls showed Administratoren-owned dirs w/ zero kranl ACEs; retry_held ~3.1s (pm/filesystem.py:136) distinguishes stuck-handle vs ACL-deny; repair takeown /D J + quoted icacls grant verified by unelevated rename round-trip; independent reviewer SHIP; PATCH-corrected for ACL inheritance wording",
       "filed_at": "2026-10-12T07:42:46Z",
@@ -4956,7 +4962,7 @@
     }
   ],
   "version": "1.1.1",
-  "last_synced": "2026-12-02T07:47:47Z",
+  "last_synced": "2026-12-10T08:33:54Z",
   "account": "ether-btc",
   "activity_log": [
     {
@@ -7183,6 +7189,36 @@
       "type": "status_update",
       "ref": "ether-btc/cerberus#7",
       "desc": "Registered 2026-12-02 by aeon-registry-sync: own-repo PR created 2026-12-01T16:54:25Z was never added to the registry (gap found by ledger-reconcile section (c) CONFLICT-(c), cross-checked against live gh search prs --author ether-btc)."
+    },
+    {
+      "ts": "2026-12-10T08:33:52Z",
+      "type": "status_update",
+      "ref": "AxDSan/planforge-hermes#5",
+      "desc": "closed 2026-12-10 monitor: closed unmerged 2026-12-09 13:43Z (batch, no reason read)"
+    },
+    {
+      "ts": "2026-12-10T08:33:53Z",
+      "type": "status_update",
+      "ref": "MrTrenchTrucker/module-sop#1",
+      "desc": "closed 2026-12-10 monitor: closed unmerged 2026-12-09 13:43Z (batch, no reason read)"
+    },
+    {
+      "ts": "2026-12-10T08:33:53Z",
+      "type": "status_update",
+      "ref": "MrTrenchTrucker/module-sop#2",
+      "desc": "closed 2026-12-10 monitor: closed unmerged 2026-12-09 13:43Z (batch, no reason read)"
+    },
+    {
+      "ts": "2026-12-10T08:33:54Z",
+      "type": "status_update",
+      "ref": "TheEpTic/hermes-plugins#38",
+      "desc": "closed 2026-12-10 monitor: closed unmerged 2026-12-09 13:43Z (batch, no reason read)"
+    },
+    {
+      "ts": "2026-12-10T08:33:54Z",
+      "type": "status_update",
+      "ref": "ohtokaah-sys/hermes-plugin-conclusion-anchor#1",
+      "desc": "closed 2026-12-10 monitor: closed unmerged 2026-12-09 13:43Z (batch, no reason read)"
     }
   ]
 }
