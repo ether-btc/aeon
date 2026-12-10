@@ -3732,6 +3732,26 @@
       "notes": "Backfilled by the 2026-12-02 daily sync run. Evidence tier_3 (PR exists, live-verified): head docs/bugbot-review-lane, commit c5b54b8, base main, files .cursor/README.md (docs only). Live state 2026-12-02: state=open, mergeable=MERGEABLE, mergeStateStatus=CLEAN, no CI checks on the branch. Created by a parallel session as the smoke test for the Bugbot review lane (wiki entities/bugbot-review-lane-20261201.md); the Bugbot account-level enablement gate is still closed, so merge remains an operator decision.",
       "labels": [],
       "is_upstream": true
+    },
+    {
+      "id": "lightpanda-io/browser#4483",
+      "repo": "lightpanda-io/browser",
+      "number": 4483,
+      "type": "pr",
+      "title": "build: static musl build for x86_64 (aarch64 data point commented)",
+      "state": "open",
+      "status": "pending_review",
+      "next_action": "Await upstream review",
+      "evidence_tier": "comment 7600887000: aarch64 1.0.7 still GLIBC_2.38 on glibc 2.36 host; arm64 musl build infeasible locally (disk)",
+      "filed_at": "2026-11-05",
+      "last_action": "2026-11-05",
+      "url": "https://github.com/lightpanda-io/browser/pull/4483",
+      "actions_taken": [
+        "Filed: build: static musl build for x86_64 (aarch64 data point commented)"
+      ],
+      "notes": "",
+      "labels": [],
+      "is_upstream": true
     }
   ],
   "issues": [
@@ -4962,7 +4982,7 @@
     }
   ],
   "version": "1.1.1",
-  "last_synced": "2026-12-10T08:33:54Z",
+  "last_synced": "2026-12-10T21:24:01Z",
   "account": "ether-btc",
   "activity_log": [
     {
@@ -7219,6 +7239,12 @@
       "type": "status_update",
       "ref": "ohtokaah-sys/hermes-plugin-conclusion-anchor#1",
       "desc": "closed 2026-12-10 monitor: closed unmerged 2026-12-09 13:43Z (batch, no reason read)"
+    },
+    {
+      "ts": "2026-12-10T21:24:01Z",
+      "type": "filed",
+      "ref": "lightpanda-io/browser#4483",
+      "desc": "Filed: build: static musl build for x86_64 (aarch64 data point commented)"
     }
   ]
 }
