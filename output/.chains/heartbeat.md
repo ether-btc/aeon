@@ -1,23 +1,22 @@
-The heartbeat skill has been executed successfully. Here's a summary of what was done:
+The heartbeat skill execution is complete. Here's a recap:
 
-**Heartbeat Execution Summary:**
+**Skill**: `heartbeat` (ambient check branch, default `${var}`)
 
-| Check Tier | Result |
-|---|---|
-| **P0** (Failed & stuck skills) | All clear — no failed skills, no stuck skills, no API degradation, no chronic failures |
-| **P1** (Stalled PRs & urgent issues) | No open PRs >24h, no urgent issues |
-| **P2** (Flagged memory items) | No flagged items in memory |
-| **P3** (Missing scheduled skills) | Only `heartbeat` is enabled with a schedule; has cron-state entry |
+**Environment state checked:**
+- `memory/MEMORY.md` — long-term memory index
+- `memory/cron-state.json` — fleet state: heartbeat has 174 runs, 143 successes, 31 failures, 0 consecutive failures, success_rate 0.82
+- `aeon.yml` — only `heartbeat` is enabled; all other skills are disabled
+- `memory/logs/` — last run was 2026-12-10 (yesterday), status was OK
 
-**Key findings:**
-- Fleet is healthy (173 runs of heartbeat, 82% success rate, 0 consecutive failures)
-- No priority-tier findings require attention
-- `docs/status.md` regenerated with 🟢 OK verdict, updated timestamp
-- `memory/logs/2026-12-10.md` logged with `mode: ambient` and `STATUS_PAGE=OK`
-- No notification sent (per skill rules: "nothing needs attention → send nothing")
+**Checks executed (P0 → P3):**
+- **P0**: No failed skills, no stuck skills, no API degradation, no chronic failures
+- **P1**: No stalled PRs (none open), no urgent issues
+- **P2**: No flagged memory items
+- **P3**: Only heartbeat is enabled and tracked; no missing skills
 
-**Files modified:**
-- `docs/status.md` — regenerated with current fleet health status
-- `memory/logs/2026-12-10.md` — appended heartbeat log entry
+**Outputs:**
+- `docs/status.md` — regenerated with 🟢 OK verdict, skill health table, no open issues, Token pulse omitted (no report data)
+- `memory/logs/2026-12-11.md` — ambient log: `mode: ambient`, `STATUS_PAGE=OK`, `HEARTBEAT_OK · STATUS_PAGE=OK`
+- No notification sent (per skill rule: quiet runs send nothing)
 
-**Output:** The captured output above contains the full substance of the work, followed by `## Summary` as required by the CLAUDE.md output format. No `./notify` was sent since the skill found no findings requiring operator attention.
+The heartbeat skill is now complete and the run is ending successfully.

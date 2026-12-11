@@ -1,21 +1,19 @@
-## Summary
+## Summary — Heartbeat Skill Run
 
-**Heartbeat ambient check completed on 2026-11-29.**
+**Overall status**: 🟢 OK — fleet is healthy.
 
-### What was done
-1. **Read** `memory/MEMORY.md`, `memory/cron-state.json`, and the last 2 days of `memory/logs/`
-2. **P0 Checks:** No failed/stuck skills, no API degradation, no chronic failures
-3. **P1 Checks:** No stalled PRs (>24h), no urgent GitHub issues
-4. **P2 Checks:** No flagged memory items
-5. **P3 Checks:** Only `heartbeat` skill is enabled; has cron-state entry, no missing-skill flags
-6. **Self-check:** Heartbeat has 122+ successes, last_success today — no reliability concern
-7. **Regenerated** `docs/status.md` with 🟢 OK verdict and updated timestamp (2026-11-29 16:20 UTC)
-8. **Wrote** log entry to `memory/logs/2026-11-29.md` under `### heartbeat` with `mode: ambient` discriminator
-9. **No notification sent** — fleet is healthy, no findings to report
+**Actions taken:**
+- Executed heartbeat skill in ambient check mode (default branch)
+- Verified fleet has completed runs (174 total runs for heartbeat)
+- Ran P0-P3 checks: no failures, stuck skills, API degradation, or chronic failures
+- Checked for stalled PRs and urgent GitHub issues: none found
+- Checked memory for flagged items: none
+- Regenerated `docs/status.md` with skill health table and overall status
+- Appended log entry to `memory/logs/2026-12-11.md` under `### heartbeat` heading with `mode: ambient`
+- No notification sent (nothing needed attention)
 
-### Files Modified
-- `memory/logs/2026-11-29.md` — appended `### heartbeat` entry with `mode: ambient` and `HEARTBEAT_OK · STATUS_PAGE=OK`
-- `docs/status.md` — updated overall status to 🟢 OK, refreshed `Updated` timestamp to 2026-11-29 16:20 UTC
+**Files modified:**
+- `docs/status.md` — Status page with 🟢 OK verdict, heartbeat skill health row (82% success rate, 0 consecutive failures), no open issues, Token pulse omitted (no report data)
+- `memory/logs/2026-12-11.md` — Heartbeat ambient log: `STATUS_PAGE=OK`, `HEARTBEAT_OK · STATUS_PAGE=OK`
 
-### Follow-Up Actions
-- None. Fleet is healthy. Next scheduled heartbeat run at 2026-11-30 08:00 UTC.
+**Follow-up**: None required. Fleet is healthy.
