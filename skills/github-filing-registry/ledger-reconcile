@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 # ledger-reconcile — read-only reconciliation of github-filing-registry vs live GitHub state
 # Usage: ledger-reconcile [--selftest]
+# Exit: 0 clean, 1 conflicts, 2 setup error (including invalid registry), 3 incomplete (data could not be verified).
 # Reads the filing registry, the CARRY-BRIDGE wiki page, the patch manifest and REPOS.md,
 # checks them against live GitHub state using gh API GET / gh search / gh pr list only,
 # and writes a single report. Never mutates the registry or GitHub.
@@ -25,14 +26,6 @@ REPORT_DIR="${REPORT_DIR:-$HOME/reports}"
 TODAY=$(date -u +%Y%m%d)
 REPORT="${REPORT:-$REPORT_DIR/ledger-reconcile-$TODAY.md}"
 
-command -v gh >/dev/null 2>&1 || { echo "ledger-reconcile: gh not found on PATH" >&2; exit 2; }
-command -v jq >/dev/null 2>&1 || { echo "ledger-reconcile: jq not found on PATH" >&2; exit 2; }
-
-if [[ ! -r "$REGISTRY" ]]; then
-  echo "ledger-reconcile: cannot read registry $REGISTRY" >&2
-  exit 2
-fi
-
 # ─── Report accumulators ───
 REPORT_LINES=()
 CONFLICT_LINES=()
@@ -45,9 +38,20 @@ SECTION_A_IDS=""
 SECTION_B_IDS=""
 LIVE_STATE=""
 LIVE_MERGED_AT=""
+INCOMPLETE_LINES=()
+SEC_A_INCOMPLETE=0; SEC_B_INCOMPLETE=0; SEC_C_INCOMPLETE=0; SEC_D_INCOMPLETE=0
 
 note()   { INFO_LINES+=("$*"); }
 conflict() { CONFLICT_LINES+=("$*"); }
+incomplete() { INCOMPLETE_LINES+=("$*"); }
+
+# section_status <conflict-count> <incomplete-count>
+section_status() {
+  local c="$1" i="$2"
+  if [[ $c -gt 0 ]]; then printf '%d conflict(s)' "$c"
+  elif [[ $i -gt 0 ]]; then printf 'INCOMPLETE (%d unchecked)' "$i"
+  else printf 'clean'; fi
+}
 
 trim() {
   local s="$1"
@@ -69,9 +73,9 @@ parse_pr_live() {
 # ─── Section (a): registry rows vs live GitHub state ───
 run_section_a() {
   local registry_json="$1"
-  local rows checked=0 conflict=0 skip=0 api_used=0 api_budget=60
+  local rows checked=0 conflict=0 skip=0 incomplete_n=0 api_used=0 api_budget=60
 
-  rows=$(printf '%s' "$registry_json" | jq -c '[.pulls[], .issues[]] | map(select(.state != "closed")) | .[]')
+  rows=$(printf '%s' "$registry_json" | jq -c '[(.pulls // [])[], (.issues // [])[]] | map(select(.state != "closed")) | .[]')
 
   while IFS= read -r row; do
     [[ -z "$row" || "$row" == "null" ]] && continue
@@ -83,12 +87,32 @@ run_section_a() {
     state=$(printf '%s' "$row" | jq -r '.state // ""')
     status=$(printf '%s' "$row" | jq -r '.status // "unknown"')
 
-    # Rows without resolvable owner/repo#number are not GitHub-checkable.
+    # A row without an id is malformed registry data: it cannot be checked,
+    # and it is not evidence that the ledger is clean.
     if [[ -z "$id" ]]; then
       note "SKIP-MALFORMED: $repo#$number — registry row has no id (state=$state status=$status), not compared against live state"
+      incomplete "INCOMPLETE-(a): SKIP-MALFORMED: $repo#$number (registry row has no id)"
+      skip=$((skip + 1)); incomplete_n=$((incomplete_n + 1))
+      continue
+    fi
+    # Explicit project_outcome rows are intentional non-GitHub filings: their
+    # identifier is not a PR/issue number (#publication, @sha, dated local id),
+    # so number:null is expected rather than a missing locator field.
+    if [[ "$type" == "project_outcome" && -n "$id" ]]; then
+      note "SKIP-NONGITHUB: $id"
       skip=$((skip + 1))
       continue
     fi
+    # A row without a repo or number is malformed: unlike an intentional
+    # non-GitHub locator (repo "local-tool", number 1), it cannot be checked.
+    # Missing fields are not evidence that the ledger is clean.
+    if [[ -z "$repo" || -z "$number" ]]; then
+      note "SKIP-MALFORMED: $id (repo='$repo' number='$number') — registry row missing a locator field, not compared against live state"
+      incomplete "INCOMPLETE-(a): SKIP-MALFORMED: $id (registry row missing repo or number)"
+      skip=$((skip + 1)); incomplete_n=$((incomplete_n + 1))
+      continue
+    fi
+    # Non-GitHub locators are an intentional exclusion, not an error.
     if [[ ! "$repo" =~ ^[^/]+/[^/]+$ || ! "$number" =~ ^[0-9]+$ ]]; then
       note "SKIP-NONGITHUB: $id"
       skip=$((skip + 1))
@@ -100,7 +124,8 @@ run_section_a() {
     # API budget: max 60 gh api calls in section (a).
     if [[ $api_used -ge $api_budget ]]; then
       note "SKIP-API-BUDGET: $id (section (a) api budget 60 exhausted; remaining rows unchecked)"
-      skip=$((skip + 1))
+      incomplete "INCOMPLETE-(a): SKIP-API-BUDGET: $id (api budget exhausted, row unchecked)"
+      skip=$((skip + 1)); incomplete_n=$((incomplete_n + 1))
       continue
     fi
 
@@ -111,14 +136,21 @@ run_section_a() {
       out=$(gh api "repos/$repo/issues/$number" --jq '{state}' 2>/dev/null) || call_rc=$?
     fi
     api_used=$((api_used + 1))
-    checked=$((checked + 1))
 
     if [[ $call_rc -ne 0 || -z "$out" ]]; then
       note "SKIP-API-FAIL: $id — gh api repos/$repo/${type}s/$number exited $call_rc"
-      skip=$((skip + 1))
+      incomplete "INCOMPLETE-(a): SKIP-API-FAIL: $id (gh api repos/$repo/${type}s/$number exited $call_rc)"
+      skip=$((skip + 1)); incomplete_n=$((incomplete_n + 1))
+      continue
+    fi
+    if ! printf '%s' "$out" | jq -e 'type == "object" and (.state | type == "string")' >/dev/null 2>&1; then
+      note "SKIP-MALFORMED: $id — gh api returned malformed state JSON"
+      incomplete "INCOMPLETE-(a): SKIP-MALFORMED: $id (gh api returned malformed state JSON)"
+      skip=$((skip + 1)); incomplete_n=$((incomplete_n + 1))
       continue
     fi
 
+    checked=$((checked + 1))
     parse_pr_live "$out"
 
     local mismatched=0
@@ -135,16 +167,17 @@ run_section_a() {
     fi
   done <<< "$rows"
 
-  SEC_A_CHECKED=$checked; SEC_A_CONFLICT=$conflict; SEC_A_SKIP=$skip
+  SEC_A_CHECKED=$checked; SEC_A_CONFLICT=$conflict; SEC_A_SKIP=$skip; SEC_A_INCOMPLETE=$incomplete_n
 }
 
 # ─── Section (b): wiki CARRY-BRIDGE upstream PRs vs live state ───
 run_section_b() {
-  local checked=0 conflict=0 skip=0 claim patch pr_num claim_open claim_closed
+  local checked=0 conflict=0 skip=0 incomplete_n=0 claim patch pr_num claim_open claim_closed
 
+  # The wiki page is an optional source: absent means section (b) does not apply.
   if [[ ! -r "$WIKI_PAGE" ]]; then
-    note "SKIP-WIKI: $WIKI_PAGE not readable"
-    SEC_B_CHECKED=0; SEC_B_CONFLICT=0; SEC_B_SKIP=0
+    note "SKIP-WIKI: $WIKI_PAGE not readable (optional source; section (b) not applicable)"
+    SEC_B_CHECKED=0; SEC_B_CONFLICT=0; SEC_B_SKIP=0; SEC_B_INCOMPLETE=0
     return
   fi
 
@@ -175,17 +208,24 @@ run_section_b() {
     claim="${claim#upstream PR #* }"
     if [[ $claim_open -eq 0 && $claim_closed -eq 0 ]]; then
       note "SKIP-STANCE: $patch upstream PR #$pr_num — wiki claim stance undetermined"
-      skip=$((skip + 1)); continue
+      incomplete "INCOMPLETE-(b): SKIP-STANCE: $patch upstream PR #$pr_num (wiki claim stance undetermined)"
+      skip=$((skip + 1)); incomplete_n=$((incomplete_n + 1)); continue
     fi
 
     local out="" call_rc=0
     out=$(gh api "repos/NousResearch/hermes-agent/pulls/$pr_num" --jq '{state, merged_at}' 2>/dev/null) || call_rc=$?
-    checked=$((checked + 1))
     if [[ $call_rc -ne 0 || -z "$out" ]]; then
       note "SKIP-API-FAIL: NousResearch/hermes-agent#$pr_num — gh api repos/NousResearch/hermes-agent/pulls/$pr_num exited $call_rc"
-      skip=$((skip + 1)); continue
+      incomplete "INCOMPLETE-(b): SKIP-API-FAIL: NousResearch/hermes-agent#$pr_num (gh api exited $call_rc)"
+      skip=$((skip + 1)); incomplete_n=$((incomplete_n + 1)); continue
+    fi
+    if ! printf '%s' "$out" | jq -e 'type == "object" and (.state | type == "string")' >/dev/null 2>&1; then
+      note "SKIP-MALFORMED: NousResearch/hermes-agent#$pr_num — gh api returned malformed state JSON"
+      incomplete "INCOMPLETE-(b): SKIP-MALFORMED: NousResearch/hermes-agent#$pr_num (gh api returned malformed state JSON)"
+      skip=$((skip + 1)); incomplete_n=$((incomplete_n + 1)); continue
     fi
 
+    checked=$((checked + 1))
     parse_pr_live "$out"
 
     local conflicted=0
@@ -207,7 +247,7 @@ run_section_b() {
     done < <(grep -oE '#[0-9]+' "$MANIFEST" | sed 's/#//' | sort -u)
   fi
 
-  SEC_B_CHECKED=$checked; SEC_B_CONFLICT=$conflict; SEC_B_SKIP=$skip
+  SEC_B_CHECKED=$checked; SEC_B_CONFLICT=$conflict; SEC_B_SKIP=$skip; SEC_B_INCOMPLETE=$incomplete_n
 }
 
 # ─── Section (c): open author PRs vs registry ───
@@ -215,11 +255,25 @@ run_section_c() {
   local pr_list="" call_rc=0
   pr_list=$(gh search prs --author ether-btc --state open --limit 100 --json repository,number,author,title,url 2>/dev/null) || call_rc=$?
 
-  local checked=0 conflict=0 skip=0
+  local checked=0 conflict=0 skip=0 incomplete_n=0
   if [[ $call_rc -ne 0 || -z "$pr_list" ]]; then
     note "SKIP-API-FAIL: section (c) gh search prs --author ether-btc --state open exited $call_rc"
-    SEC_C_CHECKED=0; SEC_C_CONFLICT=0; SEC_C_SKIP=1
+    incomplete "INCOMPLETE-(c): SKIP-API-FAIL: gh search prs --author ether-btc --state open exited $call_rc"
+    SEC_C_CHECKED=0; SEC_C_CONFLICT=0; SEC_C_SKIP=1; SEC_C_INCOMPLETE=1
     return
+  fi
+  if ! printf '%s' "$pr_list" | jq -e 'type == "array"' >/dev/null 2>&1; then
+    note "SKIP-MALFORMED: section (c) gh search prs returned malformed JSON"
+    incomplete "INCOMPLETE-(c): SKIP-MALFORMED: gh search prs returned malformed JSON"
+    SEC_C_CHECKED=0; SEC_C_CONFLICT=0; SEC_C_SKIP=1; SEC_C_INCOMPLETE=1
+    return
+  fi
+  local count
+  count=$(printf '%s' "$pr_list" | jq 'length')
+  if [[ $count -ge 100 ]]; then
+    note "SKIP-LIMIT: section (c) gh search prs returned $count results at --limit 100; result may be truncated"
+    incomplete "INCOMPLETE-(c): SKIP-LIMIT: gh search prs returned $count results at --limit 100 (result may be truncated)"
+    incomplete_n=$((incomplete_n + 1))
   fi
 
   while IFS= read -r pr; do
@@ -237,18 +291,44 @@ run_section_c() {
     fi
   done < <(printf '%s' "$pr_list" | jq -c '.[] // empty')
 
-  SEC_C_CHECKED=$checked; SEC_C_CONFLICT=$conflict; SEC_C_SKIP=$skip
+  SEC_C_CHECKED=$checked; SEC_C_CONFLICT=$conflict; SEC_C_SKIP=$skip; SEC_C_INCOMPLETE=$incomplete_n
 }
 
 # ─── Section (d): live-archived ether-btc repos vs REPOS.md archived markers ───
 run_section_d() {
   local search_out="" call_rc=0
-  search_out=$(gh search repos --owner ether-btc --archived --limit 100 --json fullName 2>/dev/null) || call_rc=$?
+  # --include-forks=true: `gh search repos --archived` omits forked repos by
+  # default, which hid 2 archived forks (lcm-x, rtk-hermes) from the live set.
+  search_out=$(gh search repos --owner ether-btc --archived --include-forks=true --limit 100 --json fullName 2>/dev/null) || call_rc=$?
 
-  local checked=0 conflict=0 skip=0
+  local checked=0 conflict=0 skip=0 incomplete_n=0
   if [[ $call_rc -ne 0 || -z "$search_out" ]]; then
     note "SKIP-API-FAIL: section (d) gh search repos --owner ether-btc --archived exited $call_rc"
-    SEC_D_CHECKED=0; SEC_D_CONFLICT=0; SEC_D_SKIP=1
+    incomplete "INCOMPLETE-(d): SKIP-API-FAIL: gh search repos --owner ether-btc --archived exited $call_rc"
+    SEC_D_CHECKED=0; SEC_D_CONFLICT=0; SEC_D_SKIP=1; SEC_D_INCOMPLETE=1
+    return
+  fi
+  if ! printf '%s' "$search_out" | jq -e 'type == "array"' >/dev/null 2>&1; then
+    note "SKIP-MALFORMED: section (d) gh search repos returned malformed JSON"
+    incomplete "INCOMPLETE-(d): SKIP-MALFORMED: gh search repos returned malformed JSON"
+    SEC_D_CHECKED=0; SEC_D_CONFLICT=0; SEC_D_SKIP=1; SEC_D_INCOMPLETE=1
+    return
+  fi
+  local count
+  count=$(printf '%s' "$search_out" | jq 'length')
+  if [[ $count -ge 100 ]]; then
+    note "SKIP-LIMIT: section (d) gh search repos returned $count results at --limit 100; result may be truncated"
+    incomplete "INCOMPLETE-(d): SKIP-LIMIT: gh search repos returned $count results at --limit 100 (result may be truncated)"
+    incomplete_n=$((incomplete_n + 1))
+  fi
+
+  # REPOS.md is required for the marker side of section (d): without it we
+  # cannot distinguish "no marker" from "no marker source", and reporting
+  # every live-archived repo as a conflict would be a mislabel.
+  if [[ ! -r "$REPOS_MD" ]]; then
+    note "SKIP-REPOS-MD: $REPOS_MD not readable (required for section (d) marker comparison)"
+    incomplete "INCOMPLETE-(d): SKIP-REPOS-MD: $REPOS_MD not readable"
+    SEC_D_CHECKED=0; SEC_D_CONFLICT=0; SEC_D_SKIP=1; SEC_D_INCOMPLETE=1
     return
   fi
 
@@ -261,49 +341,48 @@ run_section_d() {
   done < <(printf '%s' "$search_out" | jq -r '.[].fullName // empty')
 
   local markers="" marker cell1
-  if [[ -r "$REPOS_MD" ]]; then
-    while IFS= read -r line; do
-      [[ "$line" == \|* ]] || continue
-      [[ "$line" =~ [Aa]rchived ]] || continue
-      cell1="${line#|}"; cell1="${cell1%%|*}"
-      cell1=$(trim "$cell1")
-      marker=""
-      local rx_github='\[([^]]+)\]\(https://github.com/ether-btc/([^)]+)\)'
-      local rx_any='\[([^]]+)\]\(([^)]*)\)'
-      if [[ "$cell1" =~ $rx_github ]]; then
-        marker="${BASH_REMATCH[2]}"
-      elif [[ "$cell1" =~ $rx_any ]]; then
-        marker="${BASH_REMATCH[1]}"
-      else
-        marker="$cell1"
-      fi
-      [[ -z "$marker" ]] && continue
-      markers="${markers} $marker"
-      checked=$((checked + 1))
-      # Marked-but-not-archived → reverse conflict.
-      if [[ ! " $live_names " == *" $marker "* ]]; then
-        conflict=$((conflict + 1))
-        conflict "CONFLICT-(d): ether-btc/$marker — REPOS.md marks archived but live repo is not archived | receipt: gh search repos --owner ether-btc --archived"
-      fi
-    done < "$REPOS_MD"
-  fi
+  while IFS= read -r line; do
+    [[ "$line" == \|* ]] || continue
+    [[ "$line" =~ [Aa]rchived ]] || continue
+    cell1="${line#|}"; cell1="${cell1%%|*}"
+    cell1=$(trim "$cell1")
+    marker=""
+    local rx_github='\[([^]]+)\]\(https://github.com/ether-btc/([^)]+)\)'
+    local rx_any='\[([^]]+)\]\(([^)]*)\)'
+    if [[ "$cell1" =~ $rx_github ]]; then
+      marker="${BASH_REMATCH[2]}"
+    elif [[ "$cell1" =~ $rx_any ]]; then
+      marker="${BASH_REMATCH[1]}"
+    else
+      marker="$cell1"
+    fi
+    [[ -z "$marker" ]] && continue
+    markers="${markers} $marker"
+    checked=$((checked + 1))
+    # Marked-but-not-archived → reverse conflict.
+    if [[ ! " $live_names " == *" $marker "* ]]; then
+      conflict=$((conflict + 1))
+      conflict "CONFLICT-(d): ether-btc/$marker — REPOS.md marks archived but live repo is not archived | receipt: gh search repos --owner ether-btc --archived --include-forks=true"
+    fi
+  done < "$REPOS_MD"
 
   # Live-archived repo with no marker → conflict.
   local lname
   for lname in $live_names; do
     if [[ ! " $markers " == *" $lname "* ]]; then
       conflict=$((conflict + 1))
-      conflict "CONFLICT-(d): ether-btc/$lname — live-archived but REPOS.md has no archived marker | receipt: gh search repos --owner ether-btc --archived"
+      conflict "CONFLICT-(d): ether-btc/$lname — live-archived but REPOS.md has no archived marker | receipt: gh search repos --owner ether-btc --archived --include-forks=true"
     fi
   done
 
-  SEC_D_CHECKED=$checked; SEC_D_CONFLICT=$conflict; SEC_D_SKIP=$skip
+  SEC_D_CHECKED=$checked; SEC_D_CONFLICT=$conflict; SEC_D_SKIP=$skip; SEC_D_INCOMPLETE=$incomplete_n
 }
 
 # ─── Report (single write, only to $REPORT) ───
 write_report() {
-  local total_conflict last_synced
+  local total_conflict total_incomplete last_synced
   total_conflict=$((SEC_A_CONFLICT + SEC_B_CONFLICT + SEC_C_CONFLICT + SEC_D_CONFLICT))
+  total_incomplete=$((SEC_A_INCOMPLETE + SEC_B_INCOMPLETE + SEC_C_INCOMPLETE + SEC_D_INCOMPLETE))
   last_synced=$(printf '%s' "$REGISTRY_JSON" | jq -r '.last_synced // "never"')
 
   {
@@ -317,16 +396,23 @@ write_report() {
     echo "Report: $REPORT"
     echo ""
     echo "## Section counts"
-    echo "(a) registry rows vs live GitHub: checked=$SEC_A_CHECKED conflict=$SEC_A_CONFLICT skip=$SEC_A_SKIP"
-    echo "(b) wiki CARRY-BRIDGE upstream PRs vs live state: checked=$SEC_B_CHECKED conflict=$SEC_B_CONFLICT skip=$SEC_B_SKIP"
-    echo "(c) open author PRs vs registry: checked=$SEC_C_CHECKED conflict=$SEC_C_CONFLICT skip=$SEC_C_SKIP"
-    echo "(d) live-archived repos vs REPOS.md archived markers: checked=$SEC_D_CHECKED conflict=$SEC_D_CONFLICT skip=$SEC_D_SKIP"
+    echo "(a) registry rows vs live GitHub: checked=$SEC_A_CHECKED conflict=$SEC_A_CONFLICT skip=$SEC_A_SKIP incomplete=$SEC_A_INCOMPLETE"
+    echo "(b) wiki CARRY-BRIDGE upstream PRs vs live state: checked=$SEC_B_CHECKED conflict=$SEC_B_CONFLICT skip=$SEC_B_SKIP incomplete=$SEC_B_INCOMPLETE"
+    echo "(c) open author PRs vs registry: checked=$SEC_C_CHECKED conflict=$SEC_C_CONFLICT skip=$SEC_C_SKIP incomplete=$SEC_C_INCOMPLETE"
+    echo "(d) live-archived repos vs REPOS.md archived markers: checked=$SEC_D_CHECKED conflict=$SEC_D_CONFLICT skip=$SEC_D_SKIP incomplete=$SEC_D_INCOMPLETE"
     echo ""
     echo "## CONFLICTS"
     if [[ ${#CONFLICT_LINES[@]} -eq 0 ]]; then
       echo "(none)"
     else
       printf '%s\n' "${CONFLICT_LINES[@]}"
+    fi
+    echo ""
+    echo "## INCOMPLETE"
+    if [[ ${#INCOMPLETE_LINES[@]} -eq 0 ]]; then
+      echo "(none)"
+    else
+      printf '%s\n' "${INCOMPLETE_LINES[@]}"
     fi
     echo ""
     echo "## Notes"
@@ -337,15 +423,17 @@ write_report() {
     fi
     echo ""
     echo "## CLEAN"
-    echo "(a) $([ $SEC_A_CONFLICT -eq 0 ] && echo 'clean' || echo "$SEC_A_CONFLICT conflict(s)")"
-    echo "(b) $([ $SEC_B_CONFLICT -eq 0 ] && echo 'clean' || echo "$SEC_B_CONFLICT conflict(s)")"
-    echo "(c) $([ $SEC_C_CONFLICT -eq 0 ] && echo 'clean' || echo "$SEC_C_CONFLICT conflict(s)")"
-    echo "(d) $([ $SEC_D_CONFLICT -eq 0 ] && echo 'clean' || echo "$SEC_D_CONFLICT conflict(s)")"
+    echo "(a) $(section_status "$SEC_A_CONFLICT" "$SEC_A_INCOMPLETE")"
+    echo "(b) $(section_status "$SEC_B_CONFLICT" "$SEC_B_INCOMPLETE")"
+    echo "(c) $(section_status "$SEC_C_CONFLICT" "$SEC_C_INCOMPLETE")"
+    echo "(d) $(section_status "$SEC_D_CONFLICT" "$SEC_D_INCOMPLETE")"
     echo ""
-    if [[ $total_conflict -eq 0 ]]; then
-      echo "CLEAN: OK — 0 conflicts"
-    else
+    if [[ $total_conflict -gt 0 ]]; then
       echo "CLEAN: FAILED — $total_conflict conflict(s)"
+    elif [[ $total_incomplete -gt 0 ]]; then
+      echo "CLEAN: INCOMPLETE — $total_incomplete item(s) could not be verified"
+    else
+      echo "CLEAN: OK — 0 conflicts"
     fi
   } > "$REPORT"
 }
@@ -354,8 +442,26 @@ REGISTRY_JSON=""
 REGISTRY_IDS=""
 
 main() {
+  command -v gh >/dev/null 2>&1 || { echo "ledger-reconcile: gh not found on PATH" >&2; exit 2; }
+  command -v jq >/dev/null 2>&1 || { echo "ledger-reconcile: jq not found on PATH" >&2; exit 2; }
+
+  if [[ ! -r "$REGISTRY" ]]; then
+    echo "ledger-reconcile: cannot read registry $REGISTRY" >&2
+    exit 2
+  fi
   REGISTRY_JSON=$(cat "$REGISTRY")
-  REGISTRY_IDS=$(printf '%s' "$REGISTRY_JSON" | jq -r '(.pulls // []), (.issues // []) | .[] | select(.id != null) | .id | select(test("^[^/]+/[^/]+#[0-9]+$"))' | tr '\n' ' ')
+  # Validate the registry before any section consumes it: malformed JSON or a
+  # wrong shape is a setup error (exit 2), never a raw jq failure or a clean run.
+  if ! printf '%s' "$REGISTRY_JSON" | jq -e '
+      type == "object"
+      and ((.pulls // []) | type == "array")
+      and ((.issues // []) | type == "array")
+      and (([((.pulls // [])[]), ((.issues // [])[])] | map(type == "object") | all))
+    ' >/dev/null 2>&1; then
+    echo "ledger-reconcile: invalid registry JSON in $REGISTRY: expected a JSON object with object rows in \"pulls\"/\"issues\" arrays" >&2
+    exit 2
+  fi
+  REGISTRY_IDS=$(printf '%s' "$REGISTRY_JSON" | jq -r '(.pulls // []), (.issues // []) | .[] | select(.id != null) | .id | select(type == "string") | select(test("^[^/]+/[^/]+#[0-9]+$"))' | tr '\n' ' ')
 
   run_section_a "$REGISTRY_JSON"
   run_section_b
@@ -365,15 +471,28 @@ main() {
   mkdir -p "$REPORT_DIR"
   write_report
 
-  local total_conflict
+  local total_conflict total_incomplete
   total_conflict=$((SEC_A_CONFLICT + SEC_B_CONFLICT + SEC_C_CONFLICT + SEC_D_CONFLICT))
-  if [[ $total_conflict -gt 0 ]]; then exit 1; fi
+  total_incomplete=$((SEC_A_INCOMPLETE + SEC_B_INCOMPLETE + SEC_C_INCOMPLETE + SEC_D_INCOMPLETE))
+  if [[ $total_conflict -gt 0 ]]; then
+    printf 'ledger-reconcile: %d conflict(s) — report: %s\n' "$total_conflict" "$REPORT"
+    printf '%s\n' "${CONFLICT_LINES[@]}"
+    if [[ $total_incomplete -gt 0 ]]; then
+      printf 'ledger-reconcile: %d item(s) could not be verified (see INCOMPLETE in report)\n' "$total_incomplete" >&2
+    fi
+    exit 1
+  fi
+  if [[ $total_incomplete -gt 0 ]]; then
+    printf 'ledger-reconcile: INCOMPLETE — %d item(s) could not be verified; report: %s\n' "$total_incomplete" "$REPORT" >&2
+    printf '%s\n' "${INCOMPLETE_LINES[@]}" >&2
+    exit 3
+  fi
   exit 0
 }
 
 # ─── --selftest: fixture-based, stubs gh, writes only inside the fixture ───
 cmd_selftest() {
-   local real_script pass=1
+  local real_script pass=1
   real_script=$(readlink -f "$0" 2>/dev/null || printf '%s' "$0")
   fixture=$(mktemp -d) || { echo "selftest: mktemp -d failed" >&2; exit 2; }
   cleanup_selftest() { [[ -n "${fixture:-}" ]] && rm -rf "$fixture"; }
@@ -381,10 +500,12 @@ cmd_selftest() {
 
   mkdir -p "$fixture/home/.hermes/local-patches" \
            "$fixture/home/wiki/entities" \
-           "$fixture/home/reports" \
            "$fixture/bin"
 
   # Stub gh: GET-only. Anything mutating or unsupported exits 1.
+  # Search patterns match the real argv (which carries --limit/--json etc.);
+  # SELFTEST_CASE selects per-case responses so each section can be exercised
+  # in isolation without any network access.
   cat > "$fixture/bin/gh" <<'GH_EOF'
 #!/usr/bin/env bash
 case "$*" in
@@ -398,16 +519,52 @@ case "$*" in
   *repos/alpha/prj/pulls/2*)
     echo '{"state":"open","merged_at":null}' ;;
   *repos/alpha/prj/issues/4*)
+    if [[ "${SELFTEST_CASE:-}" == "api-fail-a" ]]; then
+      echo "stub-gh: simulated api failure" >&2; exit 1
+    fi
+    if [[ "${SELFTEST_CASE:-}" == "malformed-a" ]]; then
+      echo '{"state":'
+      exit 0
+    fi
     echo '{"state":"open"}' ;;
   *repos/NousResearch/hermes-agent/pulls/128240*)
     echo '{"state":"closed","merged_at":"2026-05-01T00:00:00Z"}' ;;
   *repos/NousResearch/hermes-agent/pulls/144599*)
     echo '{"state":"closed","merged_at":null}' ;;
-  "search prs --author ether-btc --state open")
-    if [[ "${SELFTEST_CASE:-}" == "clean" ]]; then echo '[]'; else
-      echo '[{"repository":{"nameWithOwner":"alpha/prj"},"number":9,"author":{"login":"alpha"},"url":"https://github.com/alpha/prj/9","title":"unfiled pr"}]'; fi ;;
-  "search repos --owner ether-btc --archived")
-    echo '[{"fullName":"ether-btc/old-repo"},{"fullName":"ether-btc/ghost-repo"}]' ;;
+  *"search prs --author ether-btc --state open"*)
+    case "${SELFTEST_CASE:-}" in
+      api-fail-c)
+        echo "stub-gh: simulated search prs failure" >&2; exit 1 ;;
+      c-unfiled|mismatch)
+        echo '[{"repository":{"nameWithOwner":"alpha/prj"},"number":9,"author":{"login":"alpha"},"url":"https://github.com/alpha/prj/9","title":"unfiled pr"}]' ;;
+      c-limit)
+        printf '['
+        for n in $(seq 1 100); do
+          [[ $n -gt 1 ]] && printf ','
+          printf '{"repository":{"nameWithOwner":"alpha/prj"},"number":%d,"author":{"login":"alpha"},"url":"https://github.com/alpha/prj/%d","title":"bulk"}' "$n" "$n"
+        done
+        printf ']\n' ;;
+      *)
+        echo '[]' ;;
+    esac ;;
+  *"search repos --owner ether-btc --archived"*)
+    case "${SELFTEST_CASE:-}" in
+      api-fail-d)
+        echo "stub-gh: simulated search repos failure" >&2; exit 1 ;;
+      d-mismatch)
+        echo '[{"fullName":"ether-btc/live-archived"}]' ;;
+      clean|mismatch)
+        echo '[{"fullName":"ether-btc/old-repo"},{"fullName":"ether-btc/ghost-repo"}]' ;;
+      d-limit)
+        printf '['
+        for n in $(seq 1 100); do
+          [[ $n -gt 1 ]] && printf ','
+          printf '{"fullName":"ether-btc/bulk-%d"}' "$n"
+        done
+        printf ']\n' ;;
+      *)
+        echo '[]' ;;
+    esac ;;
   *)
     echo "stub-gh: unsupported call: $*" >&2
     exit 1 ;;
@@ -415,98 +572,241 @@ esac
 GH_EOF
   chmod +x "$fixture/bin/gh"
 
-  run_case() {
-    local case_name="$1" expect_rc="$2"
-    local reg="$fixture/memory/filing-registry.json"
-    mkdir -p "$fixture/memory"
-    local report="$fixture/home/reports/ledger-reconcile-$TODAY.md"
-    local ok=1 has_conflict=0 has_clean=0
-
-    if [[ "$case_name" == "mismatch" ]]; then
-      cat > "$reg" <<'REG_EOF'
+  # Registry whose rows agree with the stub's live GitHub responses.
+  write_clean_registry() {
+    cat > "$1" <<'REG_EOF'
 {"version":"1.0","last_synced":"2026-01-01T00:00:00Z","account":"tester",
 "pulls":[
- {"id":"alpha/prj#1","repo":"alpha/prj","number":1,"type":"pr","title":"t1","state":"open","status":"pending_review","next_action":"Await review","actions_taken":["filed"],"notes":"","evidence_tier":"tier_2","filed_at":"2026-01-01T00:00:00Z","last_action":"2026-01-01T00:00:00Z","labels":[],"url":"https://github.com/alpha/prj/pull/1","is_upstream":true},
- {"id":"alpha/prj#2","repo":"alpha/prj","number":2,"type":"pr","title":"t2","state":"open","status":"pending_review","next_action":"Await review","actions_taken":["filed"],"notes":"","evidence_tier":"tier_2","filed_at":"2026-01-01T00:00:00Z","last_action":"2026-01-01T00:00:00Z","labels":[],"url":"https://github.com/alpha/prj/pull/2","is_upstream":true},
- {"id":"alpha/prj#3","repo":"alpha/prj","number":3,"type":"pr","title":"t3","state":"closed","status":"merged","next_action":"","actions_taken":[],"notes":"","evidence_tier":"tier_2","filed_at":"2026-01-01T00:00:00Z","last_action":"2026-01-01T00:00:00Z","labels":[],"url":"https://github.com/alpha/prj/pull/3","is_upstream":true}
+ {"id":"alpha/prj#1","repo":"alpha/prj","number":1,"type":"pr","title":"t1","state":"closed","status":"merged"},
+ {"id":"alpha/prj#2","repo":"alpha/prj","number":2,"type":"pr","title":"t2","state":"open","status":"pending_review"}
 ],
 "issues":[
- {"id":"alpha/prj#4","repo":"alpha/prj","number":4,"type":"issue","title":"i4","state":"open","status":"triage","next_action":"","actions_taken":[],"notes":"","evidence_tier":"tier_2","filed_at":"2026-01-01T00:00:00Z","last_action":"2026-01-01T00:00:00Z","labels":[],"url":"https://github.com/alpha/prj/issues/4","is_upstream":true},
- {"id":"#9","number":9,"type":"issue","title":"orphan","state":"open","status":"triage"}
+ {"id":"alpha/prj#4","repo":"alpha/prj","number":4,"type":"issue","title":"i4","state":"open","status":"triage"}
 ]}
 REG_EOF
-      cat > "$fixture/home/.hermes/local-patches/patches.manifest.json" <<'MF_EOF'
-{"patches":[{"name":"x","note":"see upstream PR #777"}]}
-MF_EOF
-      cat > "$fixture/home/wiki/entities/hermes-clean-upstream-20261105.md" <<'WK_EOF'
+  }
+
+  run_case() {
+    local case_name="$1" expect_rc="$2"
+    local case_dir="$fixture/case-$case_name"
+    local reg="$case_dir/memory/filing-registry.json"
+    local manifest="$case_dir/home/.hermes/local-patches/patches.manifest.json"
+    local wiki="$case_dir/home/wiki/entities/hermes-clean-upstream-20261105.md"
+    local repos="$case_dir/home/.hermes/REPOS.md"
+    local report_dir="$case_dir/home/reports"
+    local report="$report_dir/ledger-reconcile-$TODAY.md"
+    local ok=1 has_conflict=0 has_clean=0 has_clean_ok=0 has_incomplete=0 expect_report=1
+
+    mkdir -p "$case_dir/memory" "$case_dir/home/.hermes/local-patches" \
+             "$case_dir/home/wiki/entities" "$report_dir"
+
+    write_clean_registry "$reg"
+    printf '%s\n' '{"patches":[]}' > "$manifest"
+    printf '%s\n' '| Patch | Route | Anchor |' '|---|---|---|' > "$wiki"
+    printf '%s\n' '| repo | note |' '|---|---|' > "$repos"
+
+    case "$case_name" in
+      clean)
+        cat > "$repos" <<'RP_EOF'
+| repo | note |
+|---|---|
+| [old-repo](https://github.com/ether-btc/old-repo) | archived 2026-01-01 |
+| [ghost-repo](https://github.com/ether-btc/ghost-repo) | archived 2026-02-01 |
+RP_EOF
+        ;;
+      c-unfiled)
+        ;;
+      d-mismatch)
+        cat > "$repos" <<'RP_EOF'
+| repo | note |
+|---|---|
+| [marked-only](https://github.com/ether-btc/marked-only) | archived marker only |
+RP_EOF
+        ;;
+      api-fail-c|api-fail-d)
+        ;;
+      legit-nongithub)
+        cat > "$reg" <<'REG_EOF'
+{"version":"1.0","last_synced":"2026-01-01T00:00:00Z","account":"tester",
+"pulls":[],
+"issues":[
+ {"id":"local-tool#1","repo":"local-tool","number":1,"type":"issue","title":"local","state":"open","status":"triage"}
+]}
+REG_EOF
+        rm -f "$wiki" "$manifest"
+        ;;
+      project-outcome-nongithub)
+        cat > "$reg" <<'REG_EOF'
+{"version":"1.0","last_synced":"2026-01-01T00:00:00Z","account":"tester",
+"pulls":[],
+"issues":[
+ {"id":"local/wp-flow-work-package-flow-skill-2026-10-10","repo":"local/wp-flow (Hermes project p_398a1516, board wp-flow)","number":null,"type":"project_outcome","state":"complete"},
+ {"id":"ether-btc/inventory-reminder#publication","repo":"ether-btc/inventory-reminder","number":null,"type":"project_outcome","state":"open"},
+ {"id":"ether-btc/rtk-hermes-consolidated@91e39d0","repo":"ether-btc/rtk-hermes-consolidated","number":null,"type":"project_outcome","state":"pushed"}
+]}
+REG_EOF
+        ;;
+      api-fail-a|malformed-a|c-limit|d-limit)
+        ;;
+      missing-id-a)
+        cat > "$reg" <<'REG_EOF'
+{"version":"1.0","last_synced":"2026-01-01T00:00:00Z","account":"tester",
+"pulls":[],
+"issues":[
+ {"repo":"alpha/prj","number":4,"type":"issue","state":"open","status":"triage"}
+]}
+REG_EOF
+        ;;
+      missing-repo)
+        cat > "$reg" <<'REG_EOF'
+{"version":"1.0","last_synced":"2026-01-01T00:00:00Z","account":"tester",
+"pulls":[],
+"issues":[
+ {"id":"#9","number":9,"type":"issue","state":"open","status":"triage"}
+]}
+REG_EOF
+        ;;
+      bad-registry-json)
+        expect_report=0
+        printf '%s\n' '{"pulls": [' > "$reg"
+        ;;
+      bad-registry-schema)
+        expect_report=0
+        printf '%s\n' '{"pulls":{},"issues":[]}' > "$reg"
+        ;;
+      mismatch)
+        cat > "$reg" <<'REG_EOF'
+{"version":"1.0","last_synced":"2026-01-01T00:00:00Z","account":"tester",
+"pulls":[
+ {"id":"alpha/prj#1","repo":"alpha/prj","number":1,"type":"pr","state":"open","status":"pending_review"},
+ {"id":"alpha/prj#2","repo":"alpha/prj","number":2,"type":"pr","state":"open","status":"pending_review"}
+],
+"issues":[
+ {"id":"alpha/prj#4","repo":"alpha/prj","number":4,"type":"issue","state":"open","status":"triage"},
+ {"id":"#9","number":9,"type":"issue","state":"open","status":"triage"}
+]}
+REG_EOF
+        printf '%s\n' '{"patches":[{"name":"x","note":"see upstream PR #777"}]}' > "$manifest"
+        cat > "$wiki" <<'WK_EOF'
 | Patch | Route | Anchor |
 |---|---|---|
 | m3-short-external-wrap | CARRY-BRIDGE permanent (security divergence) | upstream PR #128240 CLOSED |
 | bot-dm-turn-timeout | CARRY-BRIDGE until merge | upstream PR #144599 OPEN (2026-10-25) |
 | copilot-home-cwd-guard | CARRY-BRIDGE deferred | never filed; no upstream PR |
 WK_EOF
-      cat > "$fixture/home/.hermes/REPOS.md" <<'RP_EOF'
+        cat > "$repos" <<'RP_EOF'
 | repo | note |
 |---|---|
 | [old-repo](https://github.com/ether-btc/old-repo) | archived 2026-01-01 |
 | [marked-repo](https://github.com/ether-btc/marked-repo) | archived marker only |
 RP_EOF
-    else
-      cat > "$reg" <<'REG_EOF'
-{"version":"1.0","last_synced":"2026-01-01T00:00:00Z","account":"tester",
-"pulls":[
- {"id":"alpha/prj#1","repo":"alpha/prj","number":1,"type":"pr","title":"t1","state":"closed","status":"merged","next_action":"","actions_taken":[],"notes":"","evidence_tier":"tier_2","filed_at":"2026-01-01T00:00:00Z","last_action":"2026-01-01T00:00:00Z","labels":[],"url":"https://github.com/alpha/prj/pull/1","is_upstream":true},
- {"id":"alpha/prj#2","repo":"alpha/prj","number":2,"type":"pr","title":"t2","state":"open","status":"pending_review","next_action":"Await review","actions_taken":["filed"],"notes":"","evidence_tier":"tier_2","filed_at":"2026-01-01T00:00:00Z","last_action":"2026-01-01T00:00:00Z","labels":[],"url":"https://github.com/alpha/prj/pull/2","is_upstream":true}
-],
-"issues":[
- {"id":"alpha/prj#4","repo":"alpha/prj","number":4,"type":"issue","title":"i4","state":"open","status":"triage","next_action":"","actions_taken":[],"notes":"","evidence_tier":"tier_2","filed_at":"2026-01-01T00:00:00Z","last_action":"2026-01-01T00:00:00Z","labels":[],"url":"https://github.com/alpha/prj/issues/4","is_upstream":true},
- {"id":"#9","number":9,"type":"issue","title":"orphan","state":"open","status":"triage"}
-]}
-REG_EOF
-      cat > "$fixture/home/.hermes/local-patches/patches.manifest.json" <<'MF_EOF'
-{"patches":[{"name":"y"}]}
-MF_EOF
-      cat > "$fixture/home/wiki/entities/hermes-clean-upstream-20261105.md" <<'WK_EOF'
-| Patch | Route | Anchor |
-|---|---|---|
-| copilot-home-cwd-guard | CARRY-BRIDGE deferred | never filed; no upstream PR |
-WK_EOF
-      cat > "$fixture/home/.hermes/REPOS.md" <<'RP_EOF'
-| repo | note |
-|---|---|
-| [old-repo](https://github.com/ether-btc/old-repo) | archived 2026-01-01 |
-| [ghost-repo](https://github.com/ether-btc/ghost-repo) | archived 2026-02-01 |
-RP_EOF
-    fi
+        ;;
+      *)
+        echo "selftest: unknown case $case_name" >&2
+        ok=0
+        ;;
+    esac
 
     local rc=0
     SELFTEST_CASE="$case_name" \
     HOME="$fixture/home" \
-    AEON_ROOT="$fixture/aeon-wt" \
+    AEON_ROOT="$case_dir/aeon-wt" \
     REGISTRY="$reg" \
-    MANIFEST="$fixture/home/.hermes/local-patches/patches.manifest.json" \
-    WIKI_PAGE="$fixture/home/wiki/entities/hermes-clean-upstream-20261105.md" \
-    REPOS_MD="$fixture/home/.hermes/REPOS.md" \
-    REPORT_DIR="$fixture/home/reports" \
+    MANIFEST="$manifest" \
+    WIKI_PAGE="$wiki" \
+    REPOS_MD="$repos" \
+    REPORT="$report" \
+    REPORT_DIR="$report_dir" \
     PATH="$fixture/bin:$PATH" \
-    "$real_script" >"$fixture/run.log" 2>&1 || rc=$?
+    "$real_script" >"$case_dir/run.out" 2>"$case_dir/run.err" || rc=$?
 
     if [[ $rc -ne $expect_rc ]]; then
       echo "selftest[$case_name]: expected exit $expect_rc, got $rc" >&2
-      cat "$fixture/run.log" >&2
+      cat "$case_dir/run.out" "$case_dir/run.err" >&2
       ok=0
     fi
-    if [[ -f "$report" ]]; then
-      if grep -q '^CONFLICT-' "$report"; then has_conflict=1; fi
-      if grep -q '^## CLEAN' "$report"; then has_clean=1; fi
-    else
-      echo "selftest[$case_name]: report missing at $report" >&2
-      ok=0
+    if [[ $expect_report -eq 1 ]]; then
+      if [[ -f "$report" ]]; then
+        if grep -q '^CONFLICT-' "$report"; then has_conflict=1; fi
+        if grep -q '^## CLEAN' "$report"; then has_clean=1; fi
+        if grep -q '^CLEAN: OK' "$report"; then has_clean_ok=1; fi
+        if grep -q '^## INCOMPLETE' "$report"; then has_incomplete=1; fi
+      else
+        echo "selftest[$case_name]: report missing at $report" >&2
+        ok=0
+      fi
     fi
-    if [[ "$case_name" == "mismatch" ]]; then
-      [[ $has_conflict -eq 1 ]] || { echo "selftest[mismatch]: report has no CONFLICT line" >&2; ok=0; }
-      [[ $has_clean -eq 1 ]] || { echo "selftest[mismatch]: report has no CLEAN section" >&2; ok=0; }
+
+    case "$case_name" in
+      mismatch|c-unfiled|d-mismatch|c-limit|d-limit)
+        [[ $has_conflict -eq 1 ]] || { echo "selftest[$case_name]: report has no CONFLICT line" >&2; ok=0; }
+        [[ $has_clean -eq 1 ]] || { echo "selftest[$case_name]: report has no CLEAN section" >&2; ok=0; }
+        [[ $has_clean_ok -eq 0 ]] || { echo "selftest[$case_name]: report falsely says CLEAN: OK" >&2; ok=0; }
+        grep -Fq "$report" "$case_dir/run.out" || { echo "selftest[$case_name]: stdout does not print report path $report" >&2; ok=0; }
+        if ! diff -u <(grep '^CONFLICT-' "$report") <(grep '^CONFLICT-' "$case_dir/run.out") >/dev/null 2>&1; then
+          echo "selftest[$case_name]: stdout CONFLICT lines differ from report" >&2
+          ok=0
+        fi
+        ;;
+      clean|legit-nongithub|project-outcome-nongithub)
+        [[ $has_conflict -eq 0 ]] || { echo "selftest[$case_name]: report has a false CONFLICT line" >&2; ok=0; }
+        [[ $has_clean_ok -eq 1 ]] || { echo "selftest[$case_name]: report does not say CLEAN: OK" >&2; ok=0; }
+        [[ ! -s "$case_dir/run.out" ]] || { echo "selftest[$case_name]: expected silent stdout" >&2; cat "$case_dir/run.out" >&2; ok=0; }
+        ;;
+      api-fail-c|api-fail-d)
+        [[ $rc -ne 0 ]] || { echo "selftest[$case_name]: API failure exited 0" >&2; ok=0; }
+        [[ $has_clean_ok -eq 0 ]] || { echo "selftest[$case_name]: API failure falsely says CLEAN: OK" >&2; ok=0; }
+        [[ $has_incomplete -eq 1 ]] || { echo "selftest[$case_name]: report has no INCOMPLETE section" >&2; ok=0; }
+        local sect
+        if [[ "$case_name" == "api-fail-c" ]]; then sect=c; else sect=d; fi
+        grep -q "INCOMPLETE-($sect): SKIP-API-FAIL" "$report" || { echo "selftest[$case_name]: missing named INCOMPLETE-($sect) line" >&2; ok=0; }
+        grep -q 'INCOMPLETE' "$case_dir/run.err" || { echo "selftest[$case_name]: stderr does not name INCOMPLETE" >&2; ok=0; }
+        ;;
+      api-fail-a|malformed-a|missing-id-a|missing-repo)
+        [[ $has_clean_ok -eq 0 ]] || { echo "selftest[$case_name]: falsely says CLEAN: OK" >&2; ok=0; }
+        [[ $has_incomplete -eq 1 ]] || { echo "selftest[$case_name]: report has no INCOMPLETE section" >&2; ok=0; }
+        grep -q 'INCOMPLETE-(a)' "$report" || { echo "selftest[$case_name]: missing named INCOMPLETE-(a) line" >&2; ok=0; }
+        grep -q 'INCOMPLETE' "$case_dir/run.err" || { echo "selftest[$case_name]: stderr does not name INCOMPLETE" >&2; ok=0; }
+        ;;
+      bad-registry-json|bad-registry-schema)
+        grep -q 'invalid registry JSON' "$case_dir/run.err" || { echo "selftest[$case_name]: stderr does not name invalid registry JSON" >&2; ok=0; }
+        [[ ! -e "$report" ]] || { echo "selftest[$case_name]: report written despite setup error" >&2; ok=0; }
+        ;;
+    esac
+
+    if [[ "$case_name" == "missing-repo" ]]; then
+      grep -q '^INCOMPLETE-(a): SKIP-MALFORMED: #9' "$report" || { echo "selftest[missing-repo]: malformed row not classified incomplete" >&2; ok=0; }
+      if grep -q 'SKIP-NONGITHUB: #9' "$report"; then
+        echo "selftest[missing-repo]: malformed row misclassified as intentional non-GitHub" >&2; ok=0
+      fi
     fi
+    if [[ "$case_name" == "project-outcome-nongithub" ]]; then
+      local poid
+      for poid in \
+        'local/wp-flow-work-package-flow-skill-2026-10-10' \
+        'ether-btc/inventory-reminder#publication' \
+        'ether-btc/rtk-hermes-consolidated@91e39d0'; do
+        grep -Fq "SKIP-NONGITHUB: $poid" "$report" || { echo "selftest[project-outcome-nongithub]: $poid not classified intentional non-GitHub" >&2; ok=0; }
+      done
+      if grep -q '^INCOMPLETE-' "$report"; then
+        echo "selftest[project-outcome-nongithub]: intentional project_outcome row classified incomplete" >&2
+        ok=0
+      fi
+    fi
+    if [[ "$case_name" == "c-limit" ]]; then
+      grep -q '^INCOMPLETE-(c): SKIP-LIMIT' "$report" || { echo "selftest[c-limit]: exact --limit 100 not marked incomplete" >&2; ok=0; }
+    fi
+    if [[ "$case_name" == "d-limit" ]]; then
+      grep -q '^INCOMPLETE-(d): SKIP-LIMIT' "$report" || { echo "selftest[d-limit]: exact --limit 100 not marked incomplete" >&2; ok=0; }
+    fi
+    if [[ "$case_name" == "c-unfiled" ]]; then
+      grep -q '^CONFLICT-(c): UNFILED: alpha/prj#9' "$report" || { echo "selftest[c-unfiled]: section (c) did not detect unfiled PR" >&2; ok=0; }
+    fi
+    if [[ "$case_name" == "d-mismatch" ]]; then
+      grep -q '^CONFLICT-(d): ether-btc/live-archived' "$report" || { echo "selftest[d-mismatch]: section (d) missed live-archived without marker" >&2; ok=0; }
+      grep -q '^CONFLICT-(d): ether-btc/marked-only' "$report" || { echo "selftest[d-mismatch]: section (d) missed marker without live archive" >&2; ok=0; }
+    fi
+
     if [[ $ok -eq 1 ]]; then
       echo "selftest[$case_name]: OK (exit=$rc)"
     else
@@ -516,6 +816,20 @@ RP_EOF
 
   run_case mismatch 1
   run_case clean 0
+  run_case c-unfiled 1
+  run_case d-mismatch 1
+  run_case api-fail-c 3
+  run_case api-fail-d 3
+  run_case legit-nongithub 0
+  run_case project-outcome-nongithub 0
+  run_case api-fail-a 3
+  run_case malformed-a 3
+  run_case missing-id-a 3
+  run_case missing-repo 3
+  run_case bad-registry-json 2
+  run_case bad-registry-schema 2
+  run_case c-limit 1
+  run_case d-limit 1
 
   if [[ $pass -eq 1 ]]; then
     echo "SELFTEST_PASS"

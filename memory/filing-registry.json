@@ -3752,6 +3752,266 @@
       "notes": "",
       "labels": [],
       "is_upstream": true
+    },
+    {
+      "id": "gurkanguray/headroom#1",
+      "repo": "gurkanguray/headroom",
+      "number": 1,
+      "type": "pr",
+      "title": "fix(wrap): preserve HEADROOM_PORT in OMP port-fallback launch",
+      "state": "open",
+      "status": "pending_review",
+      "next_action": "Await upstream review",
+      "evidence_tier": "tier_2",
+      "filed_at": "2026-12-02T21:39:17Z",
+      "last_action": "2026-12-02T21:39:17Z",
+      "url": "https://github.com/gurkanguray/headroom/pull/1",
+      "actions_taken": [
+        "Filed: fix(wrap): preserve HEADROOM_PORT in OMP port-fallback launch"
+      ],
+      "notes": "",
+      "labels": [],
+      "is_upstream": true
+    },
+    {
+      "id": "gurkanguray/headroom#2",
+      "repo": "gurkanguray/headroom",
+      "number": 2,
+      "type": "pr",
+      "title": "fix(pi-config): reject whitespace, not 's', in remote host allowlist",
+      "state": "open",
+      "status": "pending_review",
+      "next_action": "Await upstream review",
+      "evidence_tier": "tier_2",
+      "filed_at": "2026-12-02T21:43:42Z",
+      "last_action": "2026-12-02T21:43:42Z",
+      "url": "https://github.com/gurkanguray/headroom/pull/2",
+      "actions_taken": [
+        "Filed: fix(pi-config): reject whitespace, not 's', in remote host allowlist"
+      ],
+      "notes": "",
+      "labels": [],
+      "is_upstream": true
+    },
+    {
+      "id": "gurkanguray/headroom#3",
+      "repo": "gurkanguray/headroom",
+      "number": 3,
+      "type": "pr",
+      "title": "fix(pi-extension): await serialized session savings on shutdown",
+      "state": "open",
+      "status": "pending_review",
+      "next_action": "Await upstream review",
+      "evidence_tier": "tier_2",
+      "filed_at": "2026-12-02T21:51:30Z",
+      "last_action": "2026-12-02T21:51:30Z",
+      "url": "https://github.com/gurkanguray/headroom/pull/3",
+      "actions_taken": [
+        "Filed: fix(pi-extension): await serialized session savings on shutdown"
+      ],
+      "notes": "",
+      "labels": [],
+      "is_upstream": true
+    },
+    {
+      "id": "gurkanguray/headroom#4",
+      "repo": "gurkanguray/headroom",
+      "number": 4,
+      "type": "pr",
+      "title": "fix(init): close mkstemp fd before unlinking Windows task XML",
+      "state": "open",
+      "status": "pending_review",
+      "next_action": "Await upstream review",
+      "evidence_tier": "tier_2",
+      "filed_at": "2026-12-02T21:57:31Z",
+      "last_action": "2026-12-02T21:57:31Z",
+      "url": "https://github.com/gurkanguray/headroom/pull/4",
+      "actions_taken": [
+        "Filed: fix(init): close mkstemp fd before unlinking Windows task XML"
+      ],
+      "notes": "",
+      "labels": [],
+      "is_upstream": true
+    },
+    {
+      "id": "gurkanguray/headroom#5",
+      "repo": "gurkanguray/headroom",
+      "number": 5,
+      "type": "pr",
+      "title": "fix(init): preserve shared supervisor when removing last native target",
+      "state": "open",
+      "status": "pending_review",
+      "next_action": "Await upstream review",
+      "evidence_tier": "tier_2",
+      "filed_at": "2026-12-02T22:00:45Z",
+      "last_action": "2026-12-02T22:00:45Z",
+      "url": "https://github.com/gurkanguray/headroom/pull/5",
+      "actions_taken": [
+        "Filed: fix(init): preserve shared supervisor when removing last native target"
+      ],
+      "notes": "",
+      "labels": [],
+      "is_upstream": true
+    },
+    {
+      "id": "gurkanguray/headroom#6",
+      "repo": "gurkanguray/headroom",
+      "number": 6,
+      "type": "pr",
+      "title": "fix(init): preserve non-native targets in mixed-target native init",
+      "state": "open",
+      "status": "pending_review",
+      "next_action": "Await upstream review",
+      "evidence_tier": "tier_2",
+      "filed_at": "2026-12-02T22:04:55Z",
+      "last_action": "2026-12-02T22:04:55Z",
+      "url": "https://github.com/gurkanguray/headroom/pull/6",
+      "actions_taken": [
+        "Filed: fix(init): preserve non-native targets in mixed-target native init"
+      ],
+      "notes": "",
+      "labels": [],
+      "is_upstream": true
+    },
+    {
+      "id": "gurkanguray/headroom#7",
+      "repo": "gurkanguray/headroom",
+      "number": 7,
+      "type": "pr",
+      "title": "chore: normalize CRLF line endings in PR-touched text files",
+      "state": "open",
+      "status": "pending_review",
+      "next_action": "Await upstream review",
+      "evidence_tier": "tier_2",
+      "filed_at": "2026-12-02T22:07:34Z",
+      "last_action": "2026-12-02T22:07:34Z",
+      "url": "https://github.com/gurkanguray/headroom/pull/7",
+      "actions_taken": [
+        "Filed: chore: normalize CRLF line endings in PR-touched text files"
+      ],
+      "notes": "",
+      "labels": [],
+      "is_upstream": true
+    },
+    {
+      "id": "gurkanguray/headroom#8",
+      "repo": "gurkanguray/headroom",
+      "number": 8,
+      "type": "pr",
+      "title": "fix(release): gate Pi extension publish on NPM_SKIP and cover release gate",
+      "state": "open",
+      "status": "pending_review",
+      "next_action": "Await upstream review",
+      "evidence_tier": "tier_2",
+      "filed_at": "2026-12-02T22:12:07Z",
+      "last_action": "2026-12-02T22:12:07Z",
+      "url": "https://github.com/gurkanguray/headroom/pull/8",
+      "actions_taken": [
+        "Filed: fix(release): gate Pi extension publish on NPM_SKIP and cover release gate"
+      ],
+      "notes": "",
+      "labels": [],
+      "is_upstream": true
+    },
+    {
+      "id": "gurkanguray/headroom#9",
+      "repo": "gurkanguray/headroom",
+      "number": 9,
+      "type": "pr",
+      "title": "docs: move Pi/OMP runbook into published docs",
+      "state": "open",
+      "status": "pending_review",
+      "next_action": "Await upstream review",
+      "evidence_tier": "tier_2",
+      "filed_at": "2026-12-02T22:13:59Z",
+      "last_action": "2026-12-02T22:13:59Z",
+      "url": "https://github.com/gurkanguray/headroom/pull/9",
+      "actions_taken": [
+        "Filed: docs: move Pi/OMP runbook into published docs"
+      ],
+      "notes": "",
+      "labels": [],
+      "is_upstream": true
+    },
+    {
+      "id": "gurkanguray/headroom#10",
+      "repo": "gurkanguray/headroom",
+      "number": 10,
+      "type": "pr",
+      "title": "chore: merge main to resolve conflicts and align Pi extension version",
+      "state": "open",
+      "status": "pending_review",
+      "next_action": "Await upstream review",
+      "evidence_tier": "tier_2",
+      "filed_at": "2026-12-02T22:17:01Z",
+      "last_action": "2026-12-02T22:17:01Z",
+      "url": "https://github.com/gurkanguray/headroom/pull/10",
+      "actions_taken": [
+        "Filed: chore: merge main to resolve conflicts and align Pi extension version"
+      ],
+      "notes": "",
+      "labels": [],
+      "is_upstream": true
+    },
+    {
+      "id": "gurkanguray/headroom#11",
+      "repo": "gurkanguray/headroom",
+      "number": 11,
+      "type": "pr",
+      "title": "fix: address PR2657 review 6164472196",
+      "state": "open",
+      "status": "pending_review",
+      "next_action": "Await upstream review",
+      "evidence_tier": "tier_2",
+      "filed_at": "2026-12-03T13:21:00Z",
+      "last_action": "2026-12-03T13:21:00Z",
+      "url": "https://github.com/gurkanguray/headroom/pull/11",
+      "actions_taken": [
+        "Filed: fix: address PR2657 review 6164472196"
+      ],
+      "notes": "",
+      "labels": [],
+      "is_upstream": true
+    },
+    {
+      "id": "gurkanguray/headroom#12",
+      "repo": "gurkanguray/headroom",
+      "number": 12,
+      "type": "pr",
+      "title": "fix: merge main and clear PR2657 review blockers",
+      "state": "open",
+      "status": "pending_review",
+      "next_action": "Await upstream review",
+      "evidence_tier": "tier_2",
+      "filed_at": "2026-12-08T19:02:46Z",
+      "last_action": "2026-12-08T19:02:46Z",
+      "url": "https://github.com/gurkanguray/headroom/pull/12",
+      "actions_taken": [
+        "Filed: fix: merge main and clear PR2657 review blockers"
+      ],
+      "notes": "",
+      "labels": [],
+      "is_upstream": true
+    },
+    {
+      "id": "NousResearch/hermes-agent#164060",
+      "repo": "NousResearch/hermes-agent",
+      "number": 164060,
+      "type": "pr",
+      "title": "feat(stt): configurable local whisper beam size (stt.local.beam_size)",
+      "state": "open",
+      "status": "pending_review",
+      "next_action": "Await upstream review",
+      "evidence_tier": "tier_2",
+      "filed_at": "2026-12-04T12:47:05Z",
+      "last_action": "2026-12-04T12:47:05Z",
+      "url": "https://github.com/NousResearch/hermes-agent/pull/164060",
+      "actions_taken": [
+        "Filed: feat(stt): configurable local whisper beam size (stt.local.beam_size)"
+      ],
+      "notes": "",
+      "labels": [],
+      "is_upstream": true
     }
   ],
   "issues": [
@@ -7245,6 +7505,84 @@
       "type": "filed",
       "ref": "lightpanda-io/browser#4483",
       "desc": "Filed: build: static musl build for x86_64 (aarch64 data point commented)"
+    },
+    {
+      "ts": "2026-12-12T10:00:27Z",
+      "type": "filed",
+      "ref": "gurkanguray/headroom#1",
+      "desc": "Filed: fix(wrap): preserve HEADROOM_PORT in OMP port-fallback launch"
+    },
+    {
+      "ts": "2026-12-12T10:00:28Z",
+      "type": "filed",
+      "ref": "gurkanguray/headroom#2",
+      "desc": "Filed: fix(pi-config): reject whitespace, not 's', in remote host allowlist"
+    },
+    {
+      "ts": "2026-12-12T10:00:29Z",
+      "type": "filed",
+      "ref": "gurkanguray/headroom#3",
+      "desc": "Filed: fix(pi-extension): await serialized session savings on shutdown"
+    },
+    {
+      "ts": "2026-12-12T10:00:30Z",
+      "type": "filed",
+      "ref": "gurkanguray/headroom#4",
+      "desc": "Filed: fix(init): close mkstemp fd before unlinking Windows task XML"
+    },
+    {
+      "ts": "2026-12-12T10:00:31Z",
+      "type": "filed",
+      "ref": "gurkanguray/headroom#5",
+      "desc": "Filed: fix(init): preserve shared supervisor when removing last native target"
+    },
+    {
+      "ts": "2026-12-12T10:00:32Z",
+      "type": "filed",
+      "ref": "gurkanguray/headroom#6",
+      "desc": "Filed: fix(init): preserve non-native targets in mixed-target native init"
+    },
+    {
+      "ts": "2026-12-12T10:00:33Z",
+      "type": "filed",
+      "ref": "gurkanguray/headroom#7",
+      "desc": "Filed: chore: normalize CRLF line endings in PR-touched text files"
+    },
+    {
+      "ts": "2026-12-12T10:00:34Z",
+      "type": "filed",
+      "ref": "gurkanguray/headroom#8",
+      "desc": "Filed: fix(release): gate Pi extension publish on NPM_SKIP and cover release gate"
+    },
+    {
+      "ts": "2026-12-12T10:00:36Z",
+      "type": "filed",
+      "ref": "gurkanguray/headroom#9",
+      "desc": "Filed: docs: move Pi/OMP runbook into published docs"
+    },
+    {
+      "ts": "2026-12-12T10:00:37Z",
+      "type": "filed",
+      "ref": "gurkanguray/headroom#10",
+      "desc": "Filed: chore: merge main to resolve conflicts and align Pi extension version"
+    },
+    {
+      "ts": "2026-12-12T10:00:38Z",
+      "type": "filed",
+      "ref": "gurkanguray/headroom#11",
+      "desc": "Filed: fix: address PR2657 review 6164472196"
+    },
+    {
+      "ts": "2026-12-12T10:00:39Z",
+      "type": "filed",
+      "ref": "gurkanguray/headroom#12",
+      "desc": "Filed: fix: merge main and clear PR2657 review blockers"
+    },
+    {
+      "ts": "2026-12-12T10:00:40Z",
+      "type": "filed",
+      "ref": "NousResearch/hermes-agent#164060",
+      "desc": "Filed: feat(stt): configurable local whisper beam size (stt.local.beam_size)"
     }
   ]
 }
