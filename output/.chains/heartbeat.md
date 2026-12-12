@@ -1,22 +1,18 @@
-The heartbeat skill execution is complete. Here's a recap:
+## Summary
 
-**Skill**: `heartbeat` (ambient check branch, default `${var}`)
+**Heartbeat skill executed** (ambient check branch, `${var}` empty).
 
-**Environment state checked:**
-- `memory/MEMORY.md` — long-term memory index
-- `memory/cron-state.json` — fleet state: heartbeat has 174 runs, 143 successes, 31 failures, 0 consecutive failures, success_rate 0.82
-- `aeon.yml` — only `heartbeat` is enabled; all other skills are disabled
-- `memory/logs/` — last run was 2026-12-10 (yesterday), status was OK
+**What was checked:**
+- **P0:** No failed/stuck skills, no API degradation, no chronic failures
+- **P1:** No stalled PRs or urgent issues
+- **P2/P3:** No flagged memory items, all enabled skills current on schedules
 
-**Checks executed (P0 → P3):**
-- **P0**: No failed skills, no stuck skills, no API degradation, no chronic failures
-- **P1**: No stalled PRs (none open), no urgent issues
-- **P2**: No flagged memory items
-- **P3**: Only heartbeat is enabled and tracked; no missing skills
+**Results:** Fleet is healthy — overall status **🟢 OK**
 
-**Outputs:**
-- `docs/status.md` — regenerated with 🟢 OK verdict, skill health table, no open issues, Token pulse omitted (no report data)
-- `memory/logs/2026-12-11.md` — ambient log: `mode: ambient`, `STATUS_PAGE=OK`, `HEARTBEAT_OK · STATUS_PAGE=OK`
-- No notification sent (per skill rule: quiet runs send nothing)
+**Files created/modified:**
+- `docs/status.md` — regenerated with 🟢 OK verdict, heartbeat skill health table (144 successes / 175 runs at 82%, 0 consecutive failures), and "No open issues"
+- `memory/logs/2026-12-12.md` — logged under `### heartbeat` heading with `mode: ambient` discriminator, `STATUS_PAGE=OK`, and `HEARTBEAT_OK · STATUS_PAGE=OK`
 
-The heartbeat skill is now complete and the run is ending successfully.
+**No notification sent** — ambient check with no findings produces no output per the skill's output rules.
+
+**Follow-up:** Next scheduled heartbeat run at 08:00 UTC (per `aeon.yml` schedule `0 8,14,20 * * *`).
