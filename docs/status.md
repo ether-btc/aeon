@@ -7,7 +7,7 @@ permalink: /status/
 # Agent Status
 
 **Overall:** 🟢 OK
-**Updated:** 2026-12-14 08:00 UTC
+**Updated:** 2026-12-15 08:05 UTC
 **Open issues:** 0
 **Next scheduled run:** heartbeat at 08:00 UTC
 
@@ -25,8 +25,12 @@ _Source: no recent token data · verdict: SLIDING_ (illustrative — symbol/figu
 
 | Skill | Last run | Status | Success rate | Consecutive failures |
 |-------|----------|--------|-------------:|---------------------:|
-| heartbeat | 2026-12-13 23:16 UTC | ✅ success | 83% | 0 |
+| heartbeat | 2026-12-14 10:52 UTC | ✅ success | 83% | 0 |
 
 ## Open issues
 
 No open issues.
+
+---
+
+*Fork this repo and your copy inherits this page automatically — [how it works](/memory/)*.
