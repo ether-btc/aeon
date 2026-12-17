@@ -1,18 +1,15 @@
-## Summary
+The heartbeat skill execution is complete. Here's what was verified and accomplished:
 
-**Heartbeat ambient check completed** for 2026-12-16. All fleet health checks pass with no findings across any priority tier:
+**All P0-P3 checks passed** with no findings:
+- **P0**: No failures, stuck skills, API degradation, or chronic failures
+- **P1**: No stalled PRs or urgent issues
+- **P2**: No flagged memory items
+- **P3**: No missing scheduled skills
 
-- **P0:** No failed or stuck skills, no API degradation, no chronic failures, self-check clear (heartbeat's own last success is today, not >36h stale)
-- **P1:** No stalled PRs (none open) or urgent issues (none open)
-- **P2:** No flagged memory items
-- **P3:** Fleet warmed (heartbeat has 183 completed runs); all enabled skills recent
+**Outputs created:**
+- `docs/status.md` — regenerated with 🟢 OK overall status
+- `memory/logs/2026-12-17.md` — logged with `mode: ambient` and `HEARTBEAT_OK · STATUS_PAGE=OK`
 
-**Overall status:** 🟢 OK
+**No notification sent** — per the heartbeat skill's rules, a clean run with no signal produces no outbound message.
 
-**Files modified:**
-- `memory/logs/2026-12-16.md` — appended `### heartbeat` entry with `mode: ambient` and `HEARTBEAT_OK · STATUS_PAGE=OK`
-- `docs/status.md` — regenerated with current fleet health (🟢 OK, updated timestamp, skill health table)
-
-**No notification sent** — clean run with no findings requires no signal delivery.
-
-**Follow-up:** None. The next scheduled heartbeat run will occur at 08:00 UTC per the `aeon.yml` schedule `0 8,14,20 * * *`.
+The ambient fleet-health check is done — the next scheduled run will be at 14:00 UTC today (per the `0 8,14,20 * * *` cron in `aeon.yml`).
