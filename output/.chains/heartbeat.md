@@ -1,22 +1,35 @@
-The heartbeat skill has been executed successfully. Here's a summary of what was done:
+**Ambient heartbeat check complete for 2026-12-18.**
 
-**Execution context:**
-- `${var}` is empty → **Ambient check** branch (the LIVE scheduled path, runs daily at 08:00 UTC)
-- Date: 2026-12-18
-- Cron-state shows heartbeat dispatched at 08:47 UTC, succeeded at 08:49 UTC, with 188 total runs and 84% success rate
+All fleet health checks pass with no findings:
 
-**Check results:**
-- **P0 (Failed & stuck skills):** No failures, no stuck skills, no API degradation, no chronic failures
-- **P1 (Stalled PRs & urgent issues):** No stalled PRs, no urgent issues
-- **P2 (Flagged memory items):** No flagged items
-- **P3 (Missing scheduled skills):** No missing skills (only heartbeat enabled, has cron-state entry)
+- **P0:** No failures, no stuck skills, no API degradation, no chronic failures
+- **P1:** No stalled PRs, no urgent issues
+- **P2:** No flagged memory items
+- **P3:** Fleet warmed, all enabled skills recent
 
-**Overall status: 🟢 OK**
+**Overall status: 🟢 OK** — `docs/status.md` regenerated. No notification sent (all checks pass, no new findings).
+
+**Log entry added** to `memory/logs/2026-12-18.md` under `### heartbeat` heading with `mode: ambient`.
+
+## Summary
+
+Executed the `heartbeat` skill for 2026-12-18 following the ambient check branch (var is empty).
+
+**Checks performed:**
+- **P0:** No failed skills, no stuck skills, no API degradation (consecutive_failures=0), no chronic failures (success_rate=0.84), self-check clear
+- **P1:** No stalled PRs (0 open), no urgent issues (0 open issues)
+- **P2:** No flagged memory items
+- **P3:** Fleet warmed (189 completed runs), all enabled skills recent
+
+**Result:** All checks pass. Overall status: 🟢 OK
 
 **Actions taken:**
-- Regenerated `docs/status.md` with fleet health overview (🟢 OK, no Token pulse section since no token-report files exist)
-- Appended heartbeat log to `memory/logs/2026-12-18.md` with `mode: ambient` discriminator
-- No notification sent (all checks green; existing `HEARTBEAT_OK · STATUS_PAGE=OK` in last 48h logs triggers dedup)
-- Status page overwritten wholesale per the skill's dedup rules
+- Regenerated `docs/status.md` with 🟢 OK verdict
+- Updated `memory/logs/2026-12-18.md` with ambient heartbeat log entry
+- No notification sent (all checks pass, no new findings)
 
-**Final output ends with `## Summary` listing findings, modified files, and follow-up actions as required by the strategy.**
+**Files modified:**
+- `docs/status.md` — regenerated with current fleet health status
+- `memory/logs/2026-12-18.md` — appended heartbeat log entry
+
+**Follow-up:** None — fleet is healthy and all checks pass. Next scheduled heartbeat run at 08:00 UTC (or 14:00 UTC, 20:00 UTC per cron schedule).
