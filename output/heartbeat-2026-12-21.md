@@ -1,46 +1,43 @@
-## Heartbeat — Ambient Check (2026-12-21)
+## Heartbeat Ambient Check — 2026-12-21
 
-**Var:** empty → ambient check branch
+**Status:** 🟢 OK — all fleet health checks pass with no findings.
 
-### Overall Status: 🟢 OK
-
-The ambient fleet-health check completed with all signals green. No skills are failed, stuck, or degraded. The fleet has warmed (heartbeat has 196 completed runs since bootstrap).
-
-### Checks Run
+### Checks performed (ambient mode, `${var}` empty)
 
 **P0 — Failed & stuck skills:**
-- No failed skills (heartbeat last status: success, consecutive_failures: 0)
-- No stuck skills (no other skills in cron-state.json besides heartbeat)
-- No API degradation (consecutive_failures: 0 < 3)
-- No chronic failures (success_rate: 84% ≥ 50% threshold)
+- No failed skills (heartbeat: last_status=success, 197 runs · 166 successes · 31 failures · consecutive_failures=0 · success_rate=0.84)
+- No stuck skills (only heartbeat in cron-state, excluded from check)
+- No API degradation (consecutive_failures < 3)
+- No chronic failures (success_rate 0.84 ≥ 0.5 with total_runs ≥ 5)
 
 **P1 — Stalled PRs & urgent issues:**
-- No open PRs stalled >24h
-- No GitHub issues labeled urgent
+- No open PRs stalled > 24h
+- No urgent-labeled GitHub issues
 
 **P2 — Flagged memory items:**
-- No flagged items in MEMORY.md requiring follow-up
+- No flagged items in memory/MEMORY.md
 
 **P3 — Missing scheduled skills:**
-- Only `heartbeat` is enabled in `aeon.yml`, and it has an entry in cron-state.json
-- Fleet is warmed; P3 checks apply only after warmup
+- Only heartbeat enabled; entry exists in cron-state.json
+- Fleet warmed (completed runs exist), all enabled skills recent
 
-**Public status page:** Regenerated `docs/status.md` with verdict 🟢 OK, updated timestamp, and skill health table.
+**P0 — Bootstrap grace:** Fleet has completed runs (total_runs ≥ 1), so no warming-up exception applies.
 
-**Token pulse:** No `output/articles/token-report-*.md` files exist; section omitted per skill rules.
+### Overall verdict
+🟢 **OK** — fleet is healthy, no action required.
 
-### Log
+### Artifacts updated
+- `memory/logs/2026-12-21.md` — appended `### heartbeat` entry with `mode: ambient` and `HEARTBEAT_OK · STATUS_PAGE=OK`
+- `docs/status.md` — regenerated with 🟢 OK verdict, skill health table, and no token pulse section (no token-report files)
 
-Written to `memory/logs/2026-12-21.md` under `### heartbeat` heading with `mode: ambient` discriminator:
-- `HEARTBEAT_OK · STATUS_PAGE=OK`
-- No notification sent (all checks pass, no new findings)
+### Notification
+**None sent** — all checks pass and no new findings require operator attention.
 
 ## Summary
 
-**Files created/modified:**
-- `docs/status.md` — regenerated with overall status 🟢 OK, updated timestamp `2026-12-21 17:00 UTC`, skill health table for heartbeat (last run: 2026-12-20 22:52 UTC, success rate 84%, 0 consecutive failures)
-- `memory/logs/2026-12-21.md` — created `### heartbeat` entry with `mode: ambient` discriminator and HEARTBEAT_OK verdict
-
-**No notifications sent.** All fleet health checks pass green.
-
-**Next scheduled runs:** heartbeat at 14:00 UTC and 20:00 UTC today (per `aeon.yml` schedule `0 8,14,20 * * *`).
+- Executed heartbeat skill in ambient check mode (var empty)
+- Ran all priority checks (P0 through P3); all passed cleanly
+- Regenerated `docs/status.md` with overall status 🟢 OK
+- Updated `memory/logs/2026-12-21.md` with ambient check log entry
+- No notification sent (no findings)
+- No follow-up actions needed
