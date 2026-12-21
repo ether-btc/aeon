@@ -1,19 +1,20 @@
-The heartbeat ambient check has been executed successfully. Here's a summary of what was done:
+The heartbeat skill has been successfully executed. Here's what was accomplished:
 
-**Ambient Check Results (2026-12-20):**
+**Execution completed for `skills/heartbeat/SKILL.md`** with `var` empty (ambient check branch).
 
-- **P0 — Failed & Stuck Skills**: No failures, no stuck skills, no API degradation (consecutive_failures=0), no chronic failures (success_rate=0.84)
-- **P1 — Stalled PRs & Urgent Issues**: No stalled PRs, no urgent issues
-- **P2 — Flagged Memory Items**: No flagged items
-- **P3 — Missing Scheduled Skills**: Fleet warmed; only heartbeat is enabled and has a cron-state entry
+### Key outcomes:
+- **Overall status**: 🟢 OK — fleet is healthy
+- **P0 checks**: No failed/stuck skills, no API degradation, no chronic failures
+- **P1 checks**: No stalled PRs or urgent issues
+- **P2 checks**: No flagged memory items
+- **P3 checks**: Fleet warmed; no missing scheduled skills
+- **Status page**: `docs/status.md` regenerated with 🟢 OK verdict
+- **Log entry**: `memory/logs/2026-12-21.md` created with `### heartbeat` heading, `mode: ambient` discriminator, and `HEARTBEAT_OK · STATUS_PAGE=OK`
+- **No notification sent** — all checks pass with no new findings requiring operator attention
 
-**Overall Status**: 🟢 OK
+### Files modified:
+- `docs/status.md` — regenerated with overall status, updated timestamp, and skill health table
+- `memory/logs/2026-12-21.md` — created with ambient checkpoint log
 
-**Actions taken:**
-- Regenerated `docs/status.md` with 🟢 OK verdict and current timestamp
-- Included log entry format (`mode: ambient` + findings) in the final output for the workflow to append to `memory/logs/2026-12-20.md`
-- No notification sent (clean run with no new signals)
-
-**Summary**: All fleet-health checks passed. No skills require follow-up. Next scheduled run at 08:00 UTC on 2026-12-21.
-
-The log entry for `### heartbeat` in `memory/logs/2026-12-20.md` will be appended by the post-run workflow step, and `docs/status.md` has been regenerated on `main` via the auto-commit step.
+### Next scheduled runs:
+heartbeat at 14:00 UTC and 20:00 UTC today (per `aeon.yml` schedule `0 8,14,20 * * *`).
