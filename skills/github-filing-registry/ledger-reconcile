@@ -40,6 +40,8 @@ LIVE_STATE=""
 LIVE_MERGED_AT=""
 INCOMPLETE_LINES=()
 SEC_A_INCOMPLETE=0; SEC_B_INCOMPLETE=0; SEC_C_INCOMPLETE=0; SEC_D_INCOMPLETE=0
+GH_ERR=""
+GH_FAILS=0
 
 note()   { INFO_LINES+=("$*"); }
 conflict() { CONFLICT_LINES+=("$*"); }
@@ -58,6 +60,28 @@ trim() {
   s="${s#"${s%%[![:space:]]*}"}"
   s="${s%"${s##*[![:space:]]}"}"
   printf '%s' "$s"
+}
+
+# run_with_retry <command...>
+# Runs the command; on a nonzero exit waits ${LEDGER_RETRY_DELAY:-5} seconds and
+# runs it once more unless GH_FAILS (incremented by callers in the parent shell)
+# shows the run already had 2 failed calls. Only the final attempt's stdout is
+# printed. Returns the final exit code and leaves the final attempt's first
+# stderr line (max 160 chars) in $GH_ERR, since callers run this inside $( )
+# and cannot see vars.
+run_with_retry() {
+  local out="" rc=0 first=""
+  out=$("$@" 2>"$GH_ERR") || rc=$?
+  if [[ $rc -ne 0 && $GH_FAILS -lt 2 ]]; then
+    sleep "${LEDGER_RETRY_DELAY:-5}"
+    rc=0
+    out=$("$@" 2>"$GH_ERR") || rc=$?
+  fi
+  first=$(head -n 1 "$GH_ERR" 2>/dev/null || true)
+  first="${first:0:160}"
+  if [[ -n "$first" ]]; then printf '%s\n' "$first" > "$GH_ERR"; else : > "$GH_ERR"; fi
+  printf '%s' "$out"
+  return $rc
 }
 
 # parse_pr_live <json> → sets LIVE_STATE (open|closed|merged) LIVE_MERGED_AT
@@ -129,17 +153,21 @@ run_section_a() {
       continue
     fi
 
-    local out="" call_rc=0
+    local out="" call_rc=0 err endpoint
+    endpoint="issues"
+    [[ "$type" == "pr" ]] && endpoint="pulls"
     if [[ "$type" == "pr" ]]; then
-      out=$(gh api "repos/$repo/pulls/$number" --jq '{state, merged_at}' 2>/dev/null) || call_rc=$?
+      out=$(run_with_retry gh api "repos/$repo/pulls/$number" --jq '{state, merged_at}') || call_rc=$?
     else
-      out=$(gh api "repos/$repo/issues/$number" --jq '{state}' 2>/dev/null) || call_rc=$?
+      out=$(run_with_retry gh api "repos/$repo/issues/$number" --jq '{state}') || call_rc=$?
     fi
+    err=$(cat "$GH_ERR" 2>/dev/null || true)
     api_used=$((api_used + 1))
 
     if [[ $call_rc -ne 0 || -z "$out" ]]; then
-      note "SKIP-API-FAIL: $id — gh api repos/$repo/${type}s/$number exited $call_rc"
-      incomplete "INCOMPLETE-(a): SKIP-API-FAIL: $id (gh api repos/$repo/${type}s/$number exited $call_rc)"
+      GH_FAILS=$((GH_FAILS + 1))
+      note "SKIP-API-FAIL: $id — gh api repos/$repo/$endpoint/$number exited $call_rc${err:+: $err}"
+      incomplete "INCOMPLETE-(a): SKIP-API-FAIL: $id (gh api repos/$repo/$endpoint/$number exited $call_rc${err:+; $err})"
       skip=$((skip + 1)); incomplete_n=$((incomplete_n + 1))
       continue
     fi
@@ -212,11 +240,13 @@ run_section_b() {
       skip=$((skip + 1)); incomplete_n=$((incomplete_n + 1)); continue
     fi
 
-    local out="" call_rc=0
-    out=$(gh api "repos/NousResearch/hermes-agent/pulls/$pr_num" --jq '{state, merged_at}' 2>/dev/null) || call_rc=$?
+    local out="" call_rc=0 err
+    out=$(run_with_retry gh api "repos/NousResearch/hermes-agent/pulls/$pr_num" --jq '{state, merged_at}') || call_rc=$?
+    err=$(cat "$GH_ERR" 2>/dev/null || true)
     if [[ $call_rc -ne 0 || -z "$out" ]]; then
-      note "SKIP-API-FAIL: NousResearch/hermes-agent#$pr_num — gh api repos/NousResearch/hermes-agent/pulls/$pr_num exited $call_rc"
-      incomplete "INCOMPLETE-(b): SKIP-API-FAIL: NousResearch/hermes-agent#$pr_num (gh api exited $call_rc)"
+      GH_FAILS=$((GH_FAILS + 1))
+      note "SKIP-API-FAIL: NousResearch/hermes-agent#$pr_num — gh api repos/NousResearch/hermes-agent/pulls/$pr_num exited $call_rc${err:+: $err}"
+      incomplete "INCOMPLETE-(b): SKIP-API-FAIL: NousResearch/hermes-agent#$pr_num (gh api exited $call_rc${err:+; $err})"
       skip=$((skip + 1)); incomplete_n=$((incomplete_n + 1)); continue
     fi
     if ! printf '%s' "$out" | jq -e 'type == "object" and (.state | type == "string")' >/dev/null 2>&1; then
@@ -252,13 +282,15 @@ run_section_b() {
 
 # ─── Section (c): open author PRs vs registry ───
 run_section_c() {
-  local pr_list="" call_rc=0
-  pr_list=$(gh search prs --author ether-btc --state open --limit 100 --json repository,number,author,title,url 2>/dev/null) || call_rc=$?
+  local pr_list="" call_rc=0 err
+  pr_list=$(run_with_retry gh search prs --author ether-btc --state open --limit 100 --json repository,number,author,title,url) || call_rc=$?
+  err=$(cat "$GH_ERR" 2>/dev/null || true)
 
   local checked=0 conflict=0 skip=0 incomplete_n=0
   if [[ $call_rc -ne 0 || -z "$pr_list" ]]; then
-    note "SKIP-API-FAIL: section (c) gh search prs --author ether-btc --state open exited $call_rc"
-    incomplete "INCOMPLETE-(c): SKIP-API-FAIL: gh search prs --author ether-btc --state open exited $call_rc"
+    GH_FAILS=$((GH_FAILS + 1))
+    note "SKIP-API-FAIL: section (c) gh search prs --author ether-btc --state open exited $call_rc${err:+: $err}"
+    incomplete "INCOMPLETE-(c): SKIP-API-FAIL: gh search prs --author ether-btc --state open exited $call_rc${err:+: $err}"
     SEC_C_CHECKED=0; SEC_C_CONFLICT=0; SEC_C_SKIP=1; SEC_C_INCOMPLETE=1
     return
   fi
@@ -296,15 +328,17 @@ run_section_c() {
 
 # ─── Section (d): live-archived ether-btc repos vs REPOS.md archived markers ───
 run_section_d() {
-  local search_out="" call_rc=0
+  local search_out="" call_rc=0 err
   # --include-forks=true: `gh search repos --archived` omits forked repos by
   # default, which hid 2 archived forks (lcm-x, rtk-hermes) from the live set.
-  search_out=$(gh search repos --owner ether-btc --archived --include-forks=true --limit 100 --json fullName 2>/dev/null) || call_rc=$?
+  search_out=$(run_with_retry gh search repos --owner ether-btc --archived --include-forks=true --limit 100 --json fullName) || call_rc=$?
+  err=$(cat "$GH_ERR" 2>/dev/null || true)
 
   local checked=0 conflict=0 skip=0 incomplete_n=0
   if [[ $call_rc -ne 0 || -z "$search_out" ]]; then
-    note "SKIP-API-FAIL: section (d) gh search repos --owner ether-btc --archived exited $call_rc"
-    incomplete "INCOMPLETE-(d): SKIP-API-FAIL: gh search repos --owner ether-btc --archived exited $call_rc"
+    GH_FAILS=$((GH_FAILS + 1))
+    note "SKIP-API-FAIL: section (d) gh search repos --owner ether-btc --archived exited $call_rc${err:+: $err}"
+    incomplete "INCOMPLETE-(d): SKIP-API-FAIL: gh search repos --owner ether-btc --archived exited $call_rc${err:+: $err}"
     SEC_D_CHECKED=0; SEC_D_CONFLICT=0; SEC_D_SKIP=1; SEC_D_INCOMPLETE=1
     return
   fi
@@ -442,6 +476,8 @@ REGISTRY_JSON=""
 REGISTRY_IDS=""
 
 main() {
+  GH_ERR=$(mktemp 2>/dev/null) || GH_ERR=/dev/null
+  trap '[[ "$GH_ERR" == /dev/null ]] || rm -f "$GH_ERR"' EXIT
   command -v gh >/dev/null 2>&1 || { echo "ledger-reconcile: gh not found on PATH" >&2; exit 2; }
   command -v jq >/dev/null 2>&1 || { echo "ledger-reconcile: jq not found on PATH" >&2; exit 2; }
 
@@ -493,6 +529,7 @@ main() {
 # ─── --selftest: fixture-based, stubs gh, writes only inside the fixture ───
 cmd_selftest() {
   local real_script pass=1
+  export LEDGER_RETRY_DELAY=0
   real_script=$(readlink -f "$0" 2>/dev/null || printf '%s' "$0")
   fixture=$(mktemp -d) || { echo "selftest: mktemp -d failed" >&2; exit 2; }
   cleanup_selftest() { [[ -n "${fixture:-}" ]] && rm -rf "$fixture"; }
@@ -513,10 +550,22 @@ case "$*" in
     echo "stub-gh: refusing mutating call: $*" >&2
     exit 1 ;;
 esac
+if [[ "${SELFTEST_CASE:-}" == "outage-a" && "$*" == *"/pulls/"* ]]; then
+  echo "call $*" >> "$HOME/.pulls-calls"
+  echo "stub-gh: simulated outage" >&2
+  exit 1
+fi
 case "$*" in
   *repos/alpha/prj/pulls/1*)
     echo '{"state":"closed","merged_at":"2026-01-01T00:00:00Z"}' ;;
   *repos/alpha/prj/pulls/2*)
+    if [[ "${SELFTEST_CASE:-}" == "api-fail-a" ]]; then
+      echo "stub-gh: simulated api failure" >&2; exit 1
+    fi
+    if [[ "${SELFTEST_CASE:-}" == "retry-a" && ! -e "$HOME/.retry-a" ]]; then
+      : > "$HOME/.retry-a"
+      echo "stub-gh: transient api failure" >&2; exit 1
+    fi
     echo '{"state":"open","merged_at":null}' ;;
   *repos/alpha/prj/issues/4*)
     if [[ "${SELFTEST_CASE:-}" == "api-fail-a" ]]; then
@@ -625,6 +674,9 @@ RP_EOF
         ;;
       api-fail-c|api-fail-d)
         ;;
+      retry-a)
+        rm -f "$fixture/home/.retry-a"
+        ;;
       legit-nongithub)
         cat > "$reg" <<'REG_EOF'
 {"version":"1.0","last_synced":"2026-01-01T00:00:00Z","account":"tester",
@@ -645,6 +697,19 @@ REG_EOF
  {"id":"ether-btc/rtk-hermes-consolidated@91e39d0","repo":"ether-btc/rtk-hermes-consolidated","number":null,"type":"project_outcome","state":"pushed"}
 ]}
 REG_EOF
+        ;;
+      outage-a)
+        cat > "$reg" <<'REG_EOF'
+{"version":"1.0","last_synced":"2026-01-01T00:00:00Z","account":"tester",
+"pulls":[
+ {"id":"alpha/prj#101","repo":"alpha/prj","number":101,"type":"pr","title":"o1","state":"open","status":"pending_review"},
+ {"id":"alpha/prj#102","repo":"alpha/prj","number":102,"type":"pr","title":"o2","state":"open","status":"pending_review"},
+ {"id":"alpha/prj#103","repo":"alpha/prj","number":103,"type":"pr","title":"o3","state":"open","status":"pending_review"},
+ {"id":"alpha/prj#104","repo":"alpha/prj","number":104,"type":"pr","title":"o4","state":"open","status":"pending_review"}
+],
+"issues":[]}
+REG_EOF
+        rm -f "$fixture/home/.pulls-calls"
         ;;
       api-fail-a|malformed-a|c-limit|d-limit)
         ;;
@@ -748,7 +813,7 @@ RP_EOF
           ok=0
         fi
         ;;
-      clean|legit-nongithub|project-outcome-nongithub)
+      clean|legit-nongithub|project-outcome-nongithub|retry-a)
         [[ $has_conflict -eq 0 ]] || { echo "selftest[$case_name]: report has a false CONFLICT line" >&2; ok=0; }
         [[ $has_clean_ok -eq 1 ]] || { echo "selftest[$case_name]: report does not say CLEAN: OK" >&2; ok=0; }
         [[ ! -s "$case_dir/run.out" ]] || { echo "selftest[$case_name]: expected silent stdout" >&2; cat "$case_dir/run.out" >&2; ok=0; }
@@ -757,9 +822,10 @@ RP_EOF
         [[ $rc -ne 0 ]] || { echo "selftest[$case_name]: API failure exited 0" >&2; ok=0; }
         [[ $has_clean_ok -eq 0 ]] || { echo "selftest[$case_name]: API failure falsely says CLEAN: OK" >&2; ok=0; }
         [[ $has_incomplete -eq 1 ]] || { echo "selftest[$case_name]: report has no INCOMPLETE section" >&2; ok=0; }
-        local sect
-        if [[ "$case_name" == "api-fail-c" ]]; then sect=c; else sect=d; fi
+        local sect stub_msg
+        if [[ "$case_name" == "api-fail-c" ]]; then sect=c; stub_msg='stub-gh: simulated search prs failure'; else sect=d; stub_msg='stub-gh: simulated search repos failure'; fi
         grep -q "INCOMPLETE-($sect): SKIP-API-FAIL" "$report" || { echo "selftest[$case_name]: missing named INCOMPLETE-($sect) line" >&2; ok=0; }
+        grep -Fq "$stub_msg" "$report" || { echo "selftest[$case_name]: report lacks stub stderr text" >&2; ok=0; }
         grep -q 'INCOMPLETE' "$case_dir/run.err" || { echo "selftest[$case_name]: stderr does not name INCOMPLETE" >&2; ok=0; }
         ;;
       api-fail-a|malformed-a|missing-id-a|missing-repo)
@@ -774,6 +840,20 @@ RP_EOF
         ;;
     esac
 
+    if [[ "$case_name" == "api-fail-a" ]]; then
+      grep -q 'pulls/' "$report" || { echo "selftest[api-fail-a]: message does not name pulls/ endpoint" >&2; ok=0; }
+      if grep -q 'prs/' "$report"; then
+        echo "selftest[api-fail-a]: message names wrong prs/ endpoint" >&2; ok=0
+      fi
+      grep -Fq 'stub-gh: simulated api failure' "$report" || { echo "selftest[api-fail-a]: report lacks stub stderr text" >&2; ok=0; }
+      grep -q 'exited 1' "$report" || { echo "selftest[api-fail-a]: report lacks 'exited 1'" >&2; ok=0; }
+    fi
+    if [[ "$case_name" == "outage-a" ]]; then
+      local rows calls
+      rows=$(jq '[.pulls[]] | length' "$reg")
+      calls=$(wc -l < "$fixture/home/.pulls-calls" 2>/dev/null || echo 0)
+      [[ "$calls" -eq $((rows + 2)) ]] || { echo "selftest[outage-a]: expected $((rows + 2)) pulls calls, got $calls" >&2; ok=0; }
+    fi
     if [[ "$case_name" == "missing-repo" ]]; then
       grep -q '^INCOMPLETE-(a): SKIP-MALFORMED: #9' "$report" || { echo "selftest[missing-repo]: malformed row not classified incomplete" >&2; ok=0; }
       if grep -q 'SKIP-NONGITHUB: #9' "$report"; then
@@ -815,6 +895,7 @@ RP_EOF
   }
 
   run_case mismatch 1
+  run_case retry-a 0
   run_case clean 0
   run_case c-unfiled 1
   run_case d-mismatch 1
@@ -823,6 +904,7 @@ RP_EOF
   run_case legit-nongithub 0
   run_case project-outcome-nongithub 0
   run_case api-fail-a 3
+  run_case outage-a 3
   run_case malformed-a 3
   run_case missing-id-a 3
   run_case missing-repo 3
