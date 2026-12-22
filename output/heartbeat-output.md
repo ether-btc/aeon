@@ -1,55 +1,40 @@
-## Heartbeat Ambient Check — 2026-12-20
+## Heartbeat Ambient Check — 2026-12-22
 
 **Overall Status:** 🟢 OK
 
-All fleet-health checks pass cleanly. No findings across any priority tier.
-
 ### P0 — Failed & Stuck Skills
-- **Failed skills**: None. The only entry in `cron-state.json` (heartbeat) has `last_status: "success"`, `consecutive_failures: 0`, and `success_rate: 0.84` (164/195 runs).
-- **Stuck skills**: None. No non-heartbeat skills have `last_status: "dispatched"` entries, and heartbeat's own entry is excluded from the stuck check per the self-reference rule.
-- **API degradation**: None. `consecutive_failures >= 3` threshold not met.
-- **Chronic failures**: None. `success_rate: 0.84 >= 0.5` with `total_runs: 195 >= 5`.
+- **Failed skills:** None. The only skill with an entry in `cron-state.json` (heartbeat) has `last_status: "success"`.
+- **Stuck skills:** None. No other skills are tracked in `cron-state.json`, and heartbeat's own entry is excluded from the stuck check.
+- **API degradation:** None. `consecutive_failures: 0` for heartbeat.
+- **Chronic failures:** None. `success_rate: 84%` (≥ 0.5) with `total_runs: 199` (≥ 5).
 
 ### P1 — Stalled PRs & Urgent Issues
-- No open PRs stalled > 24h.
-- No GitHub issues labeled urgent.
+- No open PRs found via `gh pr list --state open`.
+- No open issues found via `gh issue list --state open`.
 
 ### P2 — Flagged Memory Items
-- No flagged items in `memory/MEMORY.md`.
+- No flagged items in `memory/MEMORY.md` requiring follow-up.
 
 ### P3 — Missing Scheduled Skills
-- Fleet warmed (heartbeat has completed runs).
-- Only `heartbeat` is enabled in `aeon.yml` and has an entry in `cron-state.json`.
-- No missing-skill flags.
+- Fleet has warmed (heartbeat has completed runs, `total_runs: 199`).
+- Only enabled skill is `heartbeat`, which has an entry in `cron-state.json`.
+- No skills missing from the state file.
 
-### Public Status Page — `docs/status.md`
-- Regenerated with overall verdict **🟢 OK**.
-- Updated timestamp reflects current run time.
-- Token pulse omitted (no recent `output/articles/token-report-*.md` files).
-- No open issues to render.
+### Public Status Page
+- Generated `docs/status.md` with overall verdict **🟢 OK**.
+- Token pulse section omitted (no `output/articles/token-report-*.md` file exists).
+- Skill health table includes heartbeat with `✅ success`, 84% success rate, 0 consecutive failures.
+- No open issues.
 
-### Log Entry (to be appended by workflow)
-```
-mode: ambient
-- HEARTBEAT_OK · STATUS_PAGE=OK
-- Ambient check: no failures, no stuck skills, no API degradation, no chronic failures
-- P1: no stalled PRs, no urgent issues
-- P2: no flagged memory items
-- P3: fleet warmed, all enabled skills recent
-- Overall status: 🟢 OK
-- No notification sent — all checks pass and no new findings
-```
+### Log
+- Appended `### heartbeat` entry to `memory/logs/2026-12-22.md` with `mode: ambient` discriminator.
+- No notification sent — all checks pass and no new findings.
 
-No notification sent — all checks pass and there are no new signals to report.
-
+---
 ## Summary
-- Executed heartbeat ambient check for 2026-12-20 (var: empty, default ambient path)
-- All P0-P3 checks passed with no findings across failed skills, stuck skills, API degradation, chronic failures, stalled PRs, urgent issues, or flagged memory items
-- Regenerated `docs/status.md` with 🟢 OK status and current timestamp
-- No notification sent (clean run with no new signals)
-- Log entry for `### heartbeat` in `memory/logs/2026-12-20.md` appended by workflow (mode: ambient)
-- No skills require follow-up; fleet health is green
-- Next scheduled run: 2026-12-21 at 08:00 UTC
 
-**Files modified:** `docs/status.md` (regenerated), `memory/logs/2026-12-20.md` (log entry added via workflow)
-**Follow-up:** None — next scheduled run at 08:00 UTC tomorrow (2026-12-21)
+- Executed heartbeat skill in ambient check mode
+- Generated `docs/status.md` with 🟢 OK overall status
+- Updated `memory/logs/2026-12-22.md` with heartbeat log entry (`mode: ambient`, HEARTBEAT_OK · STATUS_PAGE=OK)
+- No notifications sent (all checks pass, no new findings)
+- No follow-up actions needed
