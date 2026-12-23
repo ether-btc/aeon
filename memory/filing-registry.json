@@ -2041,7 +2041,7 @@
       "next_action": "None: retired 2026-12-23, do not reopen or re-file.",
       "evidence_tier": "tier_2",
       "filed_at": "2026-10-09T15:38:05Z",
-      "last_action": "2026-12-23T19:21:54Z",
+      "last_action": "2026-12-23T19:35:14Z",
       "url": "https://github.com/NousResearch/hermes-agent/pull/135677",
       "actions_taken": [
         "Filed: feat(skills): append-only, machine-verifiable evidence ledger for SKILL.md",
@@ -2053,7 +2053,8 @@
         "2026-10-18: verified on the exact new head: ruff check . All checks passed; touched suites 126 passed; 7 atomic-writer suites 56 passed/11 skipped; HERMES_HOME=$(mktemp -d) python scripts/evidence_e2e.py E2E PASS 25/25",
         "2026-10-18: attribution gate proven with the exact CI command (git log $(git merge-base origin/main HEAD)..HEAD --no-merges --format=%ae): only 33156212+ether-btc@users.noreply.github.com — mapped",
         "2026-10-18: verification comment posted (issuecomment-6247200142); review-request API returned 404 (fork author push:false cannot request reviewers) — @teknium1/@unsupportedpastels mentions in the comment are the notifying mechanism",
-        "2026-12-23: project retired by operator. Do not reopen or re-file. Records and the pointer to the most complete code (ether-btc/hermes-agent feat/skill-evidence-ledger-rebased @ f1b6baf2f8) are in the archived repo ether-btc/skill-evidence-ledger."
+        "2026-12-23: project retired by operator. Do not reopen or re-file. Records and the pointer to the most complete code (ether-btc/hermes-agent feat/skill-evidence-ledger-rebased @ f1b6baf2f8) are in the archived repo ether-btc/skill-evidence-ledger.",
+        "2026-12-23: posted closing comment (issuecomment-8006121015): not planning to reopen; branch stays available."
       ],
       "notes": "Updated 2026-10-18: merge-commit verification + pickup push (wiki projects/hermes-agent-pr-pickup-push-2026-10-18.md).",
       "labels": [],
