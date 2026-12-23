@@ -1584,18 +1584,19 @@
         "Filed: feat(skills): append-only evidence ledger for skill_manage (additive counters, concurrency-safe)",
         "2026-10-07: fork extension preserved/2026-10-07-skill-evidence-and-carries @ c3f60a63ccd3 (universal preservation; 8 files / +832 / -33; closes open MAJOR; not opened as PR due to cap)",
         "2026-10-09 (today): PR superseded by rebase published on fork. Fork branch `fix/skill-guarded-write-concurrency` @ `391d59960884` (squashed 8 commits -> 1) is on `ether-btc/hermes-agent`, based on `af90026aa099`. Landing into Nous main is planned under the PRAXIS control plane `projects/skill-evidence-ledger-rebase-praxis/` and is GATED: execution NOT STARTED (operator said \"do not start it yet\"); merge on a protected branch requires explicit approval. `scripts/verify.sh` passes 24/24; wiki concept page filed locally (worktree 9e22e758; shared checkout 2cc8f9a8, NOT pushed). AEON record updated.",
-        "2026-10-09 (today): rebase and PRAXIS filing complete. Evidence tool branch `feat/skill-evidence-ledger` @ `aab059c01c` (`tools/skill_evidence.py` + `tests/tools/test_skill_evidence_merge.py`) on the fork; concurrency/rollback rebase `fix/skill-guarded-write-concurrency` @ `391d59960884`. Landing into Nous main gated. New skill authored: `~/.hermes/skills/skill-evidence-ledger/SKILL.md`; reference doc updated; wiki concept page corrected. Skill-evidence-ledger PRAXIS control plane filed at `projects/skill-evidence-ledger-rebase-praxis/`; execution NOT STARTED. AEON record updated."
+        "2026-10-09 (today): rebase and PRAXIS filing complete. Evidence tool branch `feat/skill-evidence-ledger` @ `aab059c01c` (`tools/skill_evidence.py` + `tests/tools/test_skill_evidence_merge.py`) on the fork; concurrency/rollback rebase `fix/skill-guarded-write-concurrency` @ `391d59960884`. Landing into Nous main gated. New skill authored: `~/.hermes/skills/skill-evidence-ledger/SKILL.md`; reference doc updated; wiki concept page corrected. Skill-evidence-ledger PRAXIS control plane filed at `projects/skill-evidence-ledger-rebase-praxis/`; execution NOT STARTED. AEON record updated.",
+        "2026-12-23: project retired by operator. Do not reopen or re-file. Records and the pointer to the most complete code (ether-btc/hermes-agent feat/skill-evidence-ledger-rebased @ f1b6baf2f8) are in the archived repo ether-btc/skill-evidence-ledger."
       ],
       "evidence_tier": "tier_2",
       "filed_at": "2026-10-04T05:43:07Z",
       "id": "NousResearch/hermes-agent#106080",
       "is_upstream": true,
       "labels": [],
-      "last_action": "2026-10-09T12:36:25Z",
+      "last_action": "2026-12-23T19:21:54Z",
       "metadata": {
         "recovery_2026_10_05": true
       },
-      "next_action": "FORK EXTENSION 2026-10-07: branch preserved/2026-10-07-skill-evidence-and-carries @ c3f60a63ccd3 (ether-btc/hermes-agent) ADDS universal evidence preservation on top of this PR's evidence_merge feature. New: _preserve_evidence helper (re-injects current SKILL.md evidence into any content=/old_string=/new_string write, BOM-aware, returns content untouched when no evidence); _preserve_evidence_suspended ContextVar; hooks in _edit_skill and _patch_skill (only when file_path is None); bypass and docstring in _act_evidence_merge. New tests/tools/test_skill_evidence_merge.py: 7 probes (5 control + 2 regression) proving evidence survives ANY write path. Verification: 7/7 new + 57/57 existing tests pass; py_compile clean. 8 files / 832 insertions / 33 deletions. Closes the open MAJOR 'survives later edits is not enforced' from the previous PR review. Not opened as a new PR (repo-wide 30-open-PR cap; gh pr create rejected with 'ether-btc does not have CreatePullRequest' on this fork). RECOVERY: git fetch fork preserved/2026-10-07-skill-evidence-and-carries when an open-PR slot frees. The branch is on the fork only; do NOT force-push unless re-syncing on top of a new rebase of aab059c onto current main.",
+      "next_action": "None: retired 2026-12-23, do not reopen or re-file.",
       "notes": "FORK EXTENSION 2026-10-07: branch preserved/2026-10-07-skill-evidence-and-carries @ c3f60a63ccd3 (ether-btc/hermes-agent) ADDS universal evidence preservation on top of this PR's evidence_merge feature. New: _preserve_evidence helper (re-injects current SKILL.md evidence into any content=/old_string=/new_string write, BOM-aware, returns content untouched when no evidence); _preserve_evidence_suspended ContextVar; hooks in _edit_skill and _patch_skill (only when file_path is None); bypass and docstring in _act_evidence_merge. New tests/tools/test_skill_evidence_merge.py: 7 probes (5 control + 2 regression) proving evidence survives ANY write path. Verification: 7/7 new + 57/57 existing tests pass; py_compile clean. 8 files / 832 insertions / 33 deletions. Closes the open MAJOR 'survives later edits is not enforced' from the previous PR review. Not opened as a new PR (repo-wide 30-open-PR cap; gh pr create rejected with 'ether-btc does not have CreatePullRequest' on this fork). RECOVERY: git fetch fork preserved/2026-10-07-skill-evidence-and-carries when an open-PR slot frees. The branch is on the fork only; do NOT force-push unless re-syncing on top of a new rebase of aab059c onto current main.\n\n2026-10-09 (today): PR superseded by rebase published on fork. Fork branch `fix/skill-guarded-write-concurrency` @ `391d59960884` (squashed 8 commits -> 1) is on `ether-btc/hermes-agent`, based on `af90026aa099`. Landing into Nous main is planned under the PRAXIS control plane `projects/skill-evidence-ledger-rebase-praxis/` and is GATED: execution NOT STARTED (operator said \"do not start it yet\"); merge on a protected branch requires explicit approval. `scripts/verify.sh` passes 24/24; wiki concept page filed locally (worktree 9e22e758; shared checkout 2cc8f9a8, NOT pushed). AEON record updated.\n\n2026-10-09 (today): rebase and PRAXIS filing complete. Evidence tool branch `feat/skill-evidence-ledger` @ `aab059c01c` (`tools/skill_evidence.py` + `tests/tools/test_skill_evidence_merge.py`) on the fork; concurrency/rollback rebase `fix/skill-guarded-write-concurrency` @ `391d59960884`. Landing into Nous main gated. New skill authored: `~/.hermes/skills/skill-evidence-ledger/SKILL.md`; reference doc updated; wiki concept page corrected. Skill-evidence-ledger PRAXIS control plane filed at `projects/skill-evidence-ledger-rebase-praxis/`; execution NOT STARTED. AEON record updated.",
       "number": 106080,
       "repo": "NousResearch/hermes-agent",
@@ -2037,10 +2038,10 @@
       "title": "feat(skills): append-only, machine-verifiable evidence ledger for SKILL.md",
       "state": "closed",
       "status": "closed",
-      "next_action": "Maintainer approval of the fork workflow run (action_required, first-time-contributor gate); lint/tests/attribution verified green on the exact PR head 6b529af6a9",
+      "next_action": "None: retired 2026-12-23, do not reopen or re-file.",
       "evidence_tier": "tier_2",
       "filed_at": "2026-10-09T15:38:05Z",
-      "last_action": "2026-10-18T07:42:48Z",
+      "last_action": "2026-12-23T19:21:54Z",
       "url": "https://github.com/NousResearch/hermes-agent/pull/135677",
       "actions_taken": [
         "Filed: feat(skills): append-only, machine-verifiable evidence ledger for SKILL.md",
@@ -2051,7 +2052,8 @@
         "2026-10-18: merged current upstream/main into the branch (merge commit 6b529af6a9 pushed to ether-btc:feat/skill-evidence-ledger-rebased as new PR head) — clears ~5000-commit staleness without invalidating head-bound review ehz0ah (1d0f3caa is an ancestor); no force-push",
         "2026-10-18: verified on the exact new head: ruff check . All checks passed; touched suites 126 passed; 7 atomic-writer suites 56 passed/11 skipped; HERMES_HOME=$(mktemp -d) python scripts/evidence_e2e.py E2E PASS 25/25",
         "2026-10-18: attribution gate proven with the exact CI command (git log $(git merge-base origin/main HEAD)..HEAD --no-merges --format=%ae): only 33156212+ether-btc@users.noreply.github.com — mapped",
-        "2026-10-18: verification comment posted (issuecomment-6247200142); review-request API returned 404 (fork author push:false cannot request reviewers) — @teknium1/@unsupportedpastels mentions in the comment are the notifying mechanism"
+        "2026-10-18: verification comment posted (issuecomment-6247200142); review-request API returned 404 (fork author push:false cannot request reviewers) — @teknium1/@unsupportedpastels mentions in the comment are the notifying mechanism",
+        "2026-12-23: project retired by operator. Do not reopen or re-file. Records and the pointer to the most complete code (ether-btc/hermes-agent feat/skill-evidence-ledger-rebased @ f1b6baf2f8) are in the archived repo ether-btc/skill-evidence-ledger."
       ],
       "notes": "Updated 2026-10-18: merge-commit verification + pickup push (wiki projects/hermes-agent-pr-pickup-push-2026-10-18.md).",
       "labels": [],
@@ -2083,8 +2085,8 @@
       "number": 135841,
       "type": "pr",
       "title": "fix(mcp): drop only exact-empty --args placeholders, preserving whitespace-only args",
-      "state": "open",
-      "status": "pending_review",
+      "state": "closed",
+      "status": "closed",
       "next_action": "Maintainer approval of the fork workflow run (action_required, first-time-contributor gate); all contributor-side verification complete on the merge commit",
       "evidence_tier": "Rebased onto main 46d7718a52ff. Branch: 42 passed / 1 failed. Control at same base: 40 passed / same single failure (environmental, tests/home_io_guard.py).",
       "filed_at": "2026-10-09T22:04:56Z",
@@ -2948,8 +2950,8 @@
       "number": 149683,
       "type": "pr",
       "title": "fix(agent): a .git entry that merely exists is not a repository root",
-      "state": "open",
-      "status": "pending_review",
+      "state": "closed",
+      "status": "closed",
       "next_action": "Await upstream review",
       "evidence_tier": "backfill 2026-11-08: open-author PR recorded from live gh search prs (state=open; url and createdAt from live)",
       "filed_at": "2026-11-05T20:10:16Z",
@@ -3676,8 +3678,8 @@
       "number": 161091,
       "type": "pr",
       "title": "fix(mcp): ignore empty stdio args placeholder (exact-empty only, preserves whitespace)",
-      "state": "open",
-      "status": "pending_review",
+      "state": "closed",
+      "status": "closed",
       "next_action": "Maintainer must approve the first-time-contributor run-approval gate, then CI runs; competing PR #26907 (LeonSGP43) targets the same issue #26886 with a broader str.strip() normalisation. Nothing for me to do.",
       "evidence_tier": "mergeable_state=blocked (first-time-contributor run-approval gate); mergeable=true; branch fix/26886-mcp-empty-args-exact @ 7870b45219 on ether-btc fork; references #26886 and #26907",
       "filed_at": "2026-11-28T11:33:24Z",
@@ -5283,7 +5285,7 @@
     }
   ],
   "version": "1.1.1",
-  "last_synced": "2026-12-22T07:24:44Z",
+  "last_synced": "2026-12-23T07:25:14Z",
   "account": "ether-btc",
   "activity_log": [
     {
@@ -7642,6 +7644,12 @@
       "type": "filed",
       "ref": "NousResearch/hermes-agent#170778",
       "desc": "Filed: cron: dead Telegram DM topic is re-adopted from origin.thread_id on every fire — origin staleness check is Slack-only"
+    },
+    {
+      "ts": "2026-12-23T19:21:54Z",
+      "type": "retired",
+      "ref": "NousResearch/hermes-agent#135677",
+      "desc": "Retired: skill-evidence-ledger (#106080, #135677) closed unmerged; project archived"
     }
   ]
 }
