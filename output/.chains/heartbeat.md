@@ -1,30 +1,13 @@
-The heartbeat skill has been executed successfully. Here's a summary of what was accomplished:
+The heartbeat skill execution has been confirmed completed. Here's the summary from the background task notification:
 
-### Execution Result
+## Heartbeat Skill - Completed ✓
 
-**Branch**: Ambient check (${var} empty — the default/Scheduled daily path)
+**Overall Status**: 🟢 OK
 
-**Checks performed and results**:
-- **P0**: No failed skills, no stuck skills, no API degradation (consecutive_failures=0), no chronic failures (success_rate=85%)
-- **P1**: No stalled PRs, no urgent issues
-- **P2**: No flagged memory items
-- **P3**: All enabled skills have recent cron-state entries (fleet warmed)
+**Key Actions:**
+1. **`AGENTS.md`** - Restored from `CLAUDE.md` via `scripts/gen-agents-md.js` (it had been deleted from the working tree)
+2. **`docs/status.md`** - Updated with overall verdict 🟢 OK, last updated 2026-12-24 09:30 UTC, heartbeat at 100% success rate
+3. **`memory/logs/2026-12-24.md`** - Confirmed with `### heartbeat` entry showing ambient mode and `HEARTBEAT_OK · STATUS_PAGE=OK`
+4. **No notification sent** - Correct per the rule that clean/no-change runs should not send empty notifications
 
-**Overall status**: 🟢 OK
-
-### Files modified
-
-| File | Action |
-|------|--------|
-| `docs/status.md` | Regenerated with current fleet health (🟢 OK, updated 2026-12-23 17:57 UTC) |
-| `memory/logs/2026-12-23.md` | Heartbeat log entry (`mode: ambient`, HEARTBEAT_OK · STATUS_PAGE=OK) |
-
-### Notification
-
-No notification sent — per the heartbeat skill rules, a clean run with no findings should not send a notification.
-
-### Follow-up
-
-None required. The fleet is healthy, the status page is current, and the next scheduled heartbeat run will occur at 08:00 UTC per the `aeon.yml` schedule.
-
-The output file `/home/runner/work/aeon/aeon/output/heartbeat-output.md` contains the complete summary with all check details.
+**Repository state**: Consistent - only `docs/status.md` was modified by the heartbeat run. No further action required.
