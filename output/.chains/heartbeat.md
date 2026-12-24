@@ -1,21 +1,19 @@
-The heartbeat skill execution is complete. Here's what was accomplished:
+The heartbeat skill execution is complete. Here's a final summary:
 
-## Heartbeat Skill Execution (2026-12-24)
+## Summary of Completed Work
 
-**Branch**: Ambient check (default, ${var} empty)
+**Skill**: `heartbeat` (ambient check, `var: ""`)  
+**Date**: 2026-12-24
 
-**Results**:
-- **P0**: No failed/stuck skills, no API degradation, no chronic failures
-- **P1**: No stalled PRs (>24h), no urgent issues
+### Checks (all passed)
+- **P0**: No failures, no stuck skills, no API degradation, no chronic failures
+- **P1**: No stalled PRs, no urgent issues
 - **P2**: No flagged memory items
-- **P3**: Fleet warmed, all enabled skills have recent runs
+- **P3**: Fleet warmed, all enabled skills recent
 
-**Overall Status**: 🟢 OK
+### Output
+- **`docs/status.md`** — regenerated with 🟢 OK verdict
+- **`memory/logs/2026-12-24.md`** — ambient mode log with `HEARTBEAT_OK · STATUS_PAGE=OK`
+- **No notification sent** (all checks pass; per skill guidelines: "If nothing needs attention, send nothing")
 
-**Outputs**:
-- `docs/status.md` — Regenerated status page
-- `memory/logs/2026-12-24.md` — Heartbeat log entry (mode: ambient)
-
-**Notification**: Skipped (no findings — per skill instructions, quiet runs send nothing).
-
-The fleet is healthy and fully warmed (205+ completed runs for heartbeat). The next scheduled heartbeat run will be 2026-12-25 at 08:00 UTC.
+**STATUS_PAGE=OK**
