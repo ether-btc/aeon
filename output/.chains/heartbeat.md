@@ -1,10 +1,18 @@
-The heartbeat ambient check for 2026-12-25 is complete. All checks passed with no findings. The status page has been regenerated at 🟢 OK, and the daily log entry has been written. No notification was sent since nothing requires attention.
+The heartbeat skill has been successfully executed. Here's a recap:
 
-Key outcomes:
+**Execution completed**: Heartbeat ran the ambient check branch (default, `${var}` empty).
+
+**All priority tiers clean:**
 - **P0**: No failures, stuck skills, API degradation, or chronic failures
 - **P1**: No stalled PRs or urgent issues
 - **P2**: No flagged memory items
-- **P3**: No missing scheduled skills
-- **Overall**: 🟢 OK
-- **Log**: `memory/logs/2026-12-25.md` created with `mode: ambient` and `HEARTBEAT_OK · STATUS_PAGE=OK`
-- **Status page**: `docs/status.md` updated with current fleet health
+- **P3**: Fleet warmed, no missing scheduled skills
+
+**Outputs:**
+- `docs/status.md` — regenerated with 🟢 OK verdict
+- `memory/logs/2026-12-25.md` — appended `### heartbeat` log entry with `mode: ambient` discriminator
+- `output/.chains/heartbeat.md` — captured output with full analysis
+
+**No notification sent** — all checks pass and no new findings were detected.
+
+The fleet is healthy and the heartbeat skill execution is complete.
