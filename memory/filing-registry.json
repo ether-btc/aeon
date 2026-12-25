@@ -4015,6 +4015,26 @@
       "notes": "",
       "labels": [],
       "is_upstream": true
+    },
+    {
+      "id": "mvanhorn/last30days-skill#2041",
+      "repo": "mvanhorn/last30days-skill",
+      "number": 2041,
+      "type": "pr",
+      "title": "fix: do not treat a quick transcript skip as a YouTube failure",
+      "state": "open",
+      "status": "pending_review",
+      "next_action": "Await upstream review",
+      "evidence_tier": "head 87a4e64; test red on main, 98 passed in tests/test_quality_nudge.py with the fix",
+      "filed_at": "2026-12-25T11:43:18Z",
+      "last_action": "2026-12-25T11:43:18Z",
+      "url": "https://github.com/mvanhorn/last30days-skill/pull/2041",
+      "actions_taken": [
+        "Filed: fix: do not treat a quick transcript skip as a YouTube failure"
+      ],
+      "notes": "",
+      "labels": [],
+      "is_upstream": true
     }
   ],
   "issues": [
@@ -5286,7 +5306,7 @@
     }
   ],
   "version": "1.1.1",
-  "last_synced": "2026-12-23T07:25:14Z",
+  "last_synced": "2026-12-25T13:02:54Z",
   "account": "ether-btc",
   "activity_log": [
     {
@@ -7651,6 +7671,12 @@
       "type": "retired",
       "ref": "NousResearch/hermes-agent#135677",
       "desc": "Retired: skill-evidence-ledger (#106080, #135677) closed unmerged; project archived"
+    },
+    {
+      "ts": "2026-12-25T13:02:54Z",
+      "type": "filed",
+      "ref": "mvanhorn/last30days-skill#2041",
+      "desc": "Filed: fix: do not treat a quick transcript skip as a YouTube failure"
     }
   ]
 }
