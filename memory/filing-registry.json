@@ -4002,8 +4002,8 @@
       "number": 164060,
       "type": "pr",
       "title": "feat(stt): configurable local whisper beam size (stt.local.beam_size)",
-      "state": "open",
-      "status": "pending_review",
+      "state": "closed",
+      "status": "closed",
       "next_action": "Await upstream review",
       "evidence_tier": "tier_2",
       "filed_at": "2026-12-04T12:47:05Z",
@@ -4031,6 +4031,86 @@
       "url": "https://github.com/mvanhorn/last30days-skill/pull/2041",
       "actions_taken": [
         "Filed: fix: do not treat a quick transcript skip as a YouTube failure"
+      ],
+      "notes": "",
+      "labels": [],
+      "is_upstream": true
+    },
+    {
+      "id": "NousResearch/hermes-agent#174785",
+      "repo": "NousResearch/hermes-agent",
+      "number": 174785,
+      "type": "pr",
+      "title": "fix(agent): a .git entry that merely exists is not a repository root",
+      "state": "open",
+      "status": "pending_review",
+      "next_action": "Await upstream review",
+      "evidence_tier": "gh pr view 174785: OPEN, verified 2026-12-25; registered after ledger-reconcile UNFILED",
+      "filed_at": "2026-12-22T19:23:27Z",
+      "last_action": "2026-12-22T19:23:27Z",
+      "url": "https://github.com/NousResearch/hermes-agent/pull/174785",
+      "actions_taken": [
+        "Filed: fix(agent): a .git entry that merely exists is not a repository root"
+      ],
+      "notes": "",
+      "labels": [],
+      "is_upstream": true
+    },
+    {
+      "id": "NousResearch/hermes-agent#175092",
+      "repo": "NousResearch/hermes-agent",
+      "number": 175092,
+      "type": "pr",
+      "title": "plugin-catalog: turn-completion-nudge v0.3.4",
+      "state": "open",
+      "status": "pending_review",
+      "next_action": "Await upstream review",
+      "evidence_tier": "gh pr view 175092: OPEN, verified 2026-12-25; registered after ledger-reconcile UNFILED",
+      "filed_at": "2026-12-23T08:41:07Z",
+      "last_action": "2026-12-23T08:41:07Z",
+      "url": "https://github.com/NousResearch/hermes-agent/pull/175092",
+      "actions_taken": [
+        "Filed: plugin-catalog: turn-completion-nudge v0.3.4"
+      ],
+      "notes": "",
+      "labels": [],
+      "is_upstream": true
+    },
+    {
+      "id": "NousResearch/hermes-agent#175093",
+      "repo": "NousResearch/hermes-agent",
+      "number": 175093,
+      "type": "pr",
+      "title": "plugin-catalog: inventory-reminder re-pin (archived flag fix)",
+      "state": "open",
+      "status": "pending_review",
+      "next_action": "Await upstream review",
+      "evidence_tier": "gh pr view 175093: OPEN, verified 2026-12-25; registered after ledger-reconcile UNFILED",
+      "filed_at": "2026-12-23T08:41:11Z",
+      "last_action": "2026-12-23T08:41:11Z",
+      "url": "https://github.com/NousResearch/hermes-agent/pull/175093",
+      "actions_taken": [
+        "Filed: plugin-catalog: inventory-reminder re-pin (archived flag fix)"
+      ],
+      "notes": "",
+      "labels": [],
+      "is_upstream": true
+    },
+    {
+      "id": "ether-btc/mpt-minimax#2",
+      "repo": "ether-btc/mpt-minimax",
+      "number": 2,
+      "type": "pr",
+      "title": "yt-shorts-views: push retry via private mirror, stash around rebase, off-master strand fix",
+      "state": "open",
+      "status": "pending_review",
+      "next_action": "Await upstream review",
+      "evidence_tier": "gh pr view 2 -R ether-btc/mpt-minimax: OPEN, verified 2026-12-27; registered after ledger-reconcile UNFILED",
+      "filed_at": "2026-12-26T17:54:46Z",
+      "last_action": "2026-12-26T17:54:46Z",
+      "url": "https://github.com/ether-btc/mpt-minimax/pull/2",
+      "actions_taken": [
+        "Filed: yt-shorts-views: push retry via private mirror, stash around rebase, off-master strand fix"
       ],
       "notes": "",
       "labels": [],
@@ -5306,7 +5386,7 @@
     }
   ],
   "version": "1.1.1",
-  "last_synced": "2026-12-25T13:02:54Z",
+  "last_synced": "2026-12-27T04:47:40Z",
   "account": "ether-btc",
   "activity_log": [
     {
@@ -7677,6 +7757,30 @@
       "type": "filed",
       "ref": "mvanhorn/last30days-skill#2041",
       "desc": "Filed: fix: do not treat a quick transcript skip as a YouTube failure"
+    },
+    {
+      "ts": "2026-12-25T09:37:16Z",
+      "type": "filed",
+      "ref": "NousResearch/hermes-agent#175093",
+      "desc": "Filed: plugin-catalog: inventory-reminder re-pin (archived flag fix)"
+    },
+    {
+      "ts": "2026-12-25T09:37:17Z",
+      "type": "filed",
+      "ref": "NousResearch/hermes-agent#175092",
+      "desc": "Filed: plugin-catalog: turn-completion-nudge v0.3.4"
+    },
+    {
+      "ts": "2026-12-25T09:37:17Z",
+      "type": "filed",
+      "ref": "NousResearch/hermes-agent#174785",
+      "desc": "Filed: fix(agent): a .git entry that merely exists is not a repository root"
+    },
+    {
+      "ts": "2026-12-27T04:47:40Z",
+      "type": "filed",
+      "ref": "ether-btc/mpt-minimax#2",
+      "desc": "Filed: yt-shorts-views: push retry via private mirror, stash around rebase, off-master strand fix"
     }
   ]
 }
