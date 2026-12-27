@@ -5383,6 +5383,26 @@
       "notes": "",
       "labels": [],
       "is_upstream": true
+    },
+    {
+      "id": "NousResearch/hermes-agent#177204",
+      "repo": "NousResearch/hermes-agent",
+      "number": 177204,
+      "type": "issue",
+      "title": "[Bug]: a long-running session.mutate drops the whole Desktop WebSocket (stage=read_admission.acquire); 13 times in 5 days",
+      "state": "open",
+      "status": "pending_review",
+      "next_action": "Await maintainer triage; add the stuck operation if a later stall identifies it",
+      "evidence_tier": "gh issue view 177204: OPEN, body read back identical to reviewed draft",
+      "filed_at": "2026-12-27T09:50:23Z",
+      "last_action": "2026-12-27T09:50:23Z",
+      "url": "https://github.com/NousResearch/hermes-agent/issues/177204",
+      "actions_taken": [
+        "Filed after reviewer GO and operator approval"
+      ],
+      "notes": "Related: #175807, PR #176057, #171133",
+      "labels": [],
+      "is_upstream": true
     }
   ],
   "version": "1.1.1",
