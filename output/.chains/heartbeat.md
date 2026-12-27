@@ -1,24 +1,19 @@
-The heartbeat skill has been executed successfully. Here's a summary of what was done:
+The heartbeat skill execution is complete. Here's a summary:
 
-## Execution Summary
+**Execution**: Ran the `heartbeat` skill with empty `${var}` → ambient check branch
 
-**Branch**: Ambient check (`${var}` is empty per `aeon.yml`)
-
-**Checks performed**:
-- **P0**: No failed skills, no stuck skills, no API degradation (consecutive_failures=0), no chronic failures (success_rate=0.85)
-- **P1**: No stalled PRs (gh pr list returned []) and no urgent issues (gh issue list returned [])
+**Priority checks**:
+- **P0**: No failed/stuck skills, no API degradation (consecutive_failures=0), no chronic failures (success_rate=0.85)
+- **P1**: No open PRs stalled >24h, no urgent GitHub issues
 - **P2**: No flagged memory items
-- **P3**: Fleet warmed (212 completed runs), all enabled skills recent
+- **P3**: Fleet warmed (213 completed runs), no missing scheduled skills
 
-**Findings**: None — all checks pass
-
-**Actions taken**:
-1. ✅ Updated `docs/status.md` with today's date (2026-12-27 08:00 UTC) and heartbeat's latest run status
-2. ✅ Created `memory/logs/2026-12-27.md` with `mode: ambient` discriminator and `HEARTBEAT_OK · STATUS_PAGE=OK`
-3. ✅ No notification sent (per skill rules: "a clean or no-change run should send nothing, not an empty report")
-
-**Final output**: `HEARTBEAT_OK · STATUS_PAGE=OK`
+**Result**: 🟢 **OK** — no findings across any tier
 
 **Files modified**:
-- `docs/status.md` — Updated overall status, timestamp, and heartbeat run entry
-- `memory/logs/2026-12-27.md` — New log entry with ambient mode discriminator
+- `docs/status.md` — regenerated with overall verdict 🟢 OK, skill health table updated, next run at 20:00 UTC
+- `memory/logs/2026-12-27.md` — appended `### heartbeat` entry with `mode: ambient` discriminator and `STATUS_PAGE=OK`
+
+**Notification**: None sent — healthy fleet, no new findings requiring operator attention
+
+**Next run**: Scheduled at 20:00 UTC (heartbeat cron: `0 8,14,20 * * *`)
