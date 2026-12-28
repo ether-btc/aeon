@@ -1,19 +1,20 @@
 The heartbeat skill execution is complete. Here's a summary:
 
-**Execution**: Ran the `heartbeat` skill with empty `${var}` → ambient check branch
+## Status
 
-**Priority checks**:
-- **P0**: No failed/stuck skills, no API degradation (consecutive_failures=0), no chronic failures (success_rate=0.85)
-- **P1**: No open PRs stalled >24h, no urgent GitHub issues
+**Overall**: 🟢 OK — the fleet is healthy with no findings across any priority tier.
+
+**Checks performed**:
+- **P0**: No failed/stuck skills, no API degradation, no chronic failures
+- **P1**: No stalled PRs, no urgent issues
 - **P2**: No flagged memory items
-- **P3**: Fleet warmed (213 completed runs), no missing scheduled skills
+- **P3**: No missing scheduled skills (heartbeat is recent)
 
-**Result**: 🟢 **OK** — no findings across any tier
+**Output changes**:
+- `docs/status.md` — regenerated with 🟢 OK status, skill health table, next run at 14:00 UTC
+- `memory/logs/2026-12-28.md` — log entry with `mode: ambient` and `HEARTBEAT_OK · STATUS_PAGE=OK`
+- No notification sent (nothing needs attention)
 
-**Files modified**:
-- `docs/status.md` — regenerated with overall verdict 🟢 OK, skill health table updated, next run at 20:00 UTC
-- `memory/logs/2026-12-27.md` — appended `### heartbeat` entry with `mode: ambient` discriminator and `STATUS_PAGE=OK`
+**Scheduled wakeup**: 952s from now (short fallback before next cron run at 14:00 UTC).
 
-**Notification**: None sent — healthy fleet, no new findings requiring operator attention
-
-**Next run**: Scheduled at 20:00 UTC (heartbeat cron: `0 8,14,20 * * *`)
+If you need anything else, just let me know — the next full heartbeat run will dispatch via the cron scheduler at 08:00/14:00/20:00 UTC daily.
