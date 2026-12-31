@@ -1,36 +1,40 @@
+## Heartbeat Ambient Check — 2026-12-31
+
+**Overall status**: 🟢 OK — fleet is healthy, no findings
+
+### Checks performed
+
+**P0 — Failed & stuck skills:** No failures, no stuck skills, no API degradation (consecutive_failures=0), no chronic failures (success_rate=86%).
+
+**P1 — Stalled PRs & urgent issues:** No open PRs stalled >24h (gh pr list returned empty), no urgent issues labeled (gh issue list returned empty).
+
+**P2 — Flagged memory items:** No items flagged in memory/MEMORY.md requiring follow-up.
+
+**P3 — Missing scheduled skills:** Only `heartbeat` is enabled in aeon.yml and has an entry in cron-state.json — no missing skills.
+
+### Status page
+
+Regenerated `docs/status.md` with overall verdict **🟢 OK**.
+
+### Log
+
+Appended to `memory/logs/2026-12-31.md` under `### heartbeat` heading with `mode: ambient` discriminator: `HEARTBEAT_OK · STATUS_PAGE=OK`.
+
+### Notification
+
+**No notification sent** — per skill rule: "If nothing needs attention, log 'HEARTBEAT_OK' and end your response." No findings to report.
+
+### Outcome
+
+Fleet is fully healthy. All checks pass. The next scheduled heartbeat run will occur at 08:00 UTC on 2027-01-01.
+
+---
+
 ## Summary
 
-**Heartbeat skill executed** on 2026-12-25 with `${var}` empty (ambient check branch).
-
-### What was done
-
-1. **Parsed `${var}`**: Empty value → ran the **Ambient check** branch (the LIVE scheduled path)
-
-2. **P0 — Failed & stuck skills check**:
-   - Fleet has completed runs (heartbeat: 209 total, 178 successes, 31 failures, success_rate: 85%, consecutive_failures: 0) — past bootstrap grace
-   - No failed skills (heartbeat's entry: `last_status: "success"`)
-   - No stuck skills (only heartbeat's own entry, which is excluded from the stuck check)
-   - No API degradation (consecutive_failures: 0 < 3)
-   - No chronic failures (success_rate: 85% ≥ 50%, total_runs: 209 ≥ 5)
-
-3. **P1 — Stalled PRs & urgent issues**: gh CLI could not authenticate to GitHub; no PRs or issues checked
-
-4. **P2 — Flagged memory items**: No items flagged in memory/MEMORY.md requiring follow-up
-
-5. **P3 — Missing scheduled skills**: Fleet has warmed; only heartbeat is enabled in aeon.yml and has a recent last_success (5 hours old, well within 2x its 8-hour schedule interval). No flags.
-
-6. **Dedup & notification**: Findings already appear in the last 48h of `memory/logs/2026-12-25.md` — notification was skipped per dedup rule. No `./notify` sent.
-
-7. **Public status page**: Regenerated `docs/status.md` with overall verdict **🟢 OK**, skill health table, and next scheduled run at 08:00 UTC
-
-8. **Log entry**: Appended `### heartbeat` entry to `memory/logs/2026-12-25.md` with `mode: ambient` discriminator and `STATUS_PAGE=OK`
-
-### Files created/modified
-
-- `docs/status.md` — regenerated with 🟢 OK status
-- `memory/logs/2026-12-25.md` — appended third `### heartbeat` log entry
-
-### Follow-up actions needed
-
-- None — all fleet health checks pass, no action required
-- Next scheduled heartbeat run: 08:00 UTC on 2026-12-26
+- **What was done**: Executed the `heartbeat` skill in ambient check mode (var empty) for 2026-12-31
+- **Files created/modified**:
+  - `docs/status.md` — regenerated with 🟢 OK verdict and skill health table
+  - `memory/logs/2026-12-31.md` — appended log entry with `mode: ambient` discriminator and `HEARTBEAT_OK · STATUS_PAGE=OK`
+  - `output/heartbeat-output.md` — summary of findings and actions
+- **Follow-up actions needed**: None. The fleet is healthy and the next scheduled run is at 08:00 UTC on 2027-01-01.
