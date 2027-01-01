@@ -7,7 +7,7 @@ permalink: /status/
 # Agent Status
 
 **Overall:** 🟢 OK
-**Updated:** 2026-12-31 17:00 UTC
+**Updated:** 2027-01-01 00:00 UTC
 **Open issues:** 0
 **Next scheduled run:** heartbeat at 08:00 UTC
 
@@ -20,3 +20,13 @@ _Omitted: no token-report file found._
 ## Open issues
 
 No open issues.
+
+## Skill health (last 7 days)
+
+| Skill | Last run | Status | Success rate | Consecutive failures |
+|-------|----------|--------|-------------:|---------------------:|
+| heartbeat | 2026-12-31 22:32 UTC | ✅ success | 86% | 0 |
+
+---
+
+*Fork this repo and your copy inherits this page automatically — [how it works](/memory/)*.
